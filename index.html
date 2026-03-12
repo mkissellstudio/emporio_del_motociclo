@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emporio del Motociclo — Firenze | VOGE · CF Moto · Kymco</title>
+<meta name="description" content="Concessionaria ufficiale VOGE, CF Moto e Kymco a Firenze. Moto nuove, usate, shop accessori e assistenza autorizzata.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Barlow+Condensed:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ─────────────────────────────────────
+   RESET & TOKENS
+───────────────────────────────────── */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --red:#cc0000;--red-h:#aa0000;--red-bg:#fff5f5;
+  --black:#111;--g9:#1e1e1e;--g7:#444;--g5:#777;--g3:#bbb;--g1:#f4f4f4;
+  --white:#fff;--border:#e4e4e4;
+  --fh:'Barlow Condensed',sans-serif;--fb:'Inter',sans-serif;
+  --ease:.18s ease;--shadow:0 2px 20px rgba(0,0,0,.08);
+}
+html{scroll-behavior:smooth;font-size:16px;}
+body{background:var(--white);color:var(--black);font-family:var(--fb);font-size:14px;line-height:1.65;overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+img{display:block;max-width:100%;}
+button{cursor:pointer;font-family:inherit;border:none;background:none;}
+a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:2px;}
+
+/* ─────────────────────────────────────
+   LAYOUT
+───────────────────────────────────── */
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px;}
+.section{padding:80px 0;}
+.section-alt{background:var(--g1);}
+
+/* ─────────────────────────────────────
+   TYPOGRAPHY
+───────────────────────────────────── */
+.eyebrow{font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--red);display:block;}
+.h1{font-family:var(--fh);font-size:clamp(22px,3vw,32px);font-weight:800;line-height:1.05;letter-spacing:-.01em;color:var(--white);}
+.h2{font-family:var(--fh);font-size:clamp(26px,3.5vw,40px);font-weight:800;line-height:1.05;letter-spacing:-.01em;color:var(--black);}
+.h3{font-family:var(--fh);font-size:20px;font-weight:700;color:var(--black);line-height:1.2;}
+
+/* ─────────────────────────────────────
+   BUTTONS
+───────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:12px 24px;border-radius:3px;border:1.5px solid transparent;transition:background var(--ease),color var(--ease),border-color var(--ease),transform var(--ease);white-space:nowrap;cursor:pointer;}
+.btn:hover{transform:translateY(-1px);}
+.btn:active{transform:none;}
+.btn-red{background:var(--red);color:#fff;border-color:var(--red);}
+.btn-red:hover{background:var(--red-h);border-color:var(--red-h);color:#fff;}
+.btn-white{background:#fff;color:var(--red);border-color:#fff;}
+.btn-white:hover{background:#f5f5f5;border-color:#f5f5f5;}
+.btn-ghost{background:rgba(255,255,255,.10);color:#fff;border-color:rgba(255,255,255,.28);}
+.btn-ghost:hover{background:rgba(255,255,255,.20);border-color:rgba(255,255,255,.5);color:#fff;}
+.btn-outline{background:transparent;color:var(--black);border-color:var(--border);}
+.btn-outline:hover{border-color:var(--black);background:var(--black);color:#fff;}
+.link{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--red);display:inline-flex;align-items:center;gap:5px;transition:gap var(--ease);}
+.link::after{content:'→';}
+.link:hover{gap:9px;}
+
+/* ─────────────────────────────────────
+   TOPBAR
+───────────────────────────────────── */
+.topbar{background:var(--black);padding:7px 0;}
+.tb-in{display:flex;justify-content:space-between;align-items:center;}
+.tb-info{display:flex;gap:20px;}
+.tb-item{font-size:11.5px;color:#555;display:flex;align-items:center;gap:5px;}
+.tb-item b{color:#999;font-weight:500;}
+.tb-social{display:flex;gap:14px;}
+.tb-social a{font-size:11px;color:#555;transition:color var(--ease);}
+.tb-social a:hover{color:#fff;}
+
+/* ─────────────────────────────────────
+   NAVBAR
+───────────────────────────────────── */
+.navbar{position:sticky;top:0;z-index:300;background:#fff;border-bottom:1px solid var(--border);transition:box-shadow .3s;}
+.navbar.scrolled{box-shadow:var(--shadow);}
+.nav-in{display:flex;align-items:center;height:66px;}
+
+/* LOGO */
+.nav-logo{display:flex;align-items:center;gap:10px;margin-right:44px;flex-shrink:0;text-decoration:none;}
+.logo-icon{width:auto;height:42px;flex-shrink:0;}
+.logo-text{display:flex;flex-direction:column;line-height:1;}
+.logo-main{font-family:var(--fh);font-size:17px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:var(--black);}
+.logo-main span{color:var(--red);}
+.logo-sub{font-size:8px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--g5);margin-top:2px;}
+
+/* nav links */
+.nav-links{display:flex;list-style:none;align-items:stretch;height:100%;flex:1;gap:0;}
+.nav-links>li{height:100%;position:relative;}
+.nav-links>li>a{display:flex;align-items:center;height:100%;padding:0 15px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--g7);border-bottom:2px solid transparent;transition:color var(--ease),border-color var(--ease);}
+.nav-links>li>a:hover,.nav-links>li>a.active{color:var(--black);border-bottom-color:var(--red);}
+
+/* dropdown */
+.nav-links>li>a.has-drop::after{content:'';display:inline-block;width:0;height:0;border-left:3px solid transparent;border-right:3px solid transparent;border-top:4px solid currentColor;margin-left:5px;opacity:.5;}
+.nav-drop{display:none;position:absolute;top:100%;left:0;background:#fff;border:1px solid var(--border);border-top:2px solid var(--red);min-width:200px;box-shadow:0 8px 24px rgba(0,0,0,.10);z-index:100;}
+.nav-links>li:hover .nav-drop{display:block;}
+.nav-drop a{display:block;padding:11px 18px;font-size:12.5px;color:var(--g7);border-bottom:1px solid var(--border);transition:background var(--ease),color var(--ease);}
+.nav-drop a:last-child{border-bottom:none;}
+.nav-drop a:hover{background:var(--g1);color:var(--red);}
+
+.nav-cta{margin-left:auto;flex-shrink:0;}
+
+/* mobile hamburger */
+.nav-burger{display:none;flex-direction:column;gap:5px;padding:6px;margin-left:auto;}
+.nav-burger span{display:block;width:22px;height:2px;background:var(--black);transition:all .25s;}
+
+/* mobile menu */
+.mobile-menu{display:none;position:fixed;inset:0;z-index:400;background:#fff;flex-direction:column;padding:80px 32px 40px;gap:4px;overflow-y:auto;}
+.mobile-menu.open{display:flex;}
+.mobile-menu-close{position:absolute;top:20px;right:24px;font-size:24px;color:var(--black);background:none;border:none;cursor:pointer;line-height:1;}
+.mobile-menu a{font-family:var(--fh);font-size:28px;font-weight:800;text-transform:uppercase;color:var(--black);padding:10px 0;border-bottom:1px solid var(--border);transition:color var(--ease);}
+.mobile-menu a:hover{color:var(--red);}
+.mobile-menu .btn{margin-top:24px;width:100%;justify-content:center;font-size:14px;}
+
+/* ─────────────────────────────────────
+   PAGE SYSTEM (SPA)
+───────────────────────────────────── */
+.page{display:none;}
+.page.active{display:block;}
+
+/* ─────────────────────────────────────
+   HERO SLIDER
+───────────────────────────────────── */
+.hero{position:relative;height:calc(100svh - 104px);min-height:540px;max-height:840px;overflow:hidden;background:var(--black);}
+.hero-slides{position:absolute;inset:0;}
+.hslide{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .75s ease;}
+.hslide.on{opacity:1;pointer-events:auto;}
+.hslide-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%;transform:scale(1.06);transition:transform 7s ease;}
+.hslide.on .hslide-img{transform:scale(1.0);}
+.hslide-grad{position:absolute;inset:0;background:linear-gradient(95deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.48) 38%,rgba(0,0,0,.10) 65%,transparent 100%),linear-gradient(to top,rgba(0,0,0,.68) 0%,transparent 32%);}
+.hero-body{position:absolute;inset:0;display:flex;align-items:center;padding-bottom:92px;}
+.hero-content{max-width:560px;}
+/* staggered entry */
+.htag,.hbrand,.htitle,.hsub,.hactions{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease;}
+.hslide.on .htag   {opacity:1;transform:none;transition-delay:.05s;}
+.hslide.on .hbrand {opacity:1;transform:none;transition-delay:.18s;}
+.hslide.on .htitle {opacity:1;transform:none;transition-delay:.28s;}
+.hslide.on .hsub   {opacity:1;transform:none;transition-delay:.42s;}
+.hslide.on .hactions{opacity:1;transform:none;transition-delay:.54s;}
+.htag{display:inline-block;background:var(--red);color:#fff;font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:5px 13px;border-radius:2px;margin-bottom:14px;}
+.hbrand{font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:6px;}
+.htitle{font-family:var(--fh);font-size:clamp(58px,9.5vw,110px);font-weight:900;line-height:.9;letter-spacing:-.02em;color:#fff;margin-bottom:20px;}
+.hsub{font-size:14px;color:rgba(255,255,255,.55);line-height:1.7;margin-bottom:32px;max-width:380px;}
+.hactions{display:flex;gap:12px;flex-wrap:wrap;}
+/* specs panel */
+.hspecs{position:absolute;right:48px;bottom:calc(92px + 36px);background:rgba(255,255,255,.07);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.12);border-radius:4px;overflow:hidden;opacity:0;transform:translateX(12px);transition:opacity .55s .5s ease,transform .55s .5s ease;}
+.hslide.on .hspecs{opacity:1;transform:translateX(0);}
+.hspec-row{display:flex;align-items:center;gap:14px;padding:13px 20px;border-bottom:1px solid rgba(255,255,255,.07);}
+.hspec-row:last-child{border-bottom:none;}
+.hspec-val{font-family:var(--fh);font-size:26px;font-weight:800;color:#fff;line-height:1;min-width:60px;}
+.hspec-val small{font-size:12px;font-weight:600;color:var(--red);margin-left:1px;}
+.hspec-lbl{font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.35);}
+/* strip */
+.hero-strip{position:absolute;bottom:0;left:0;right:0;height:92px;display:flex;background:rgba(0,0,0,.55);backdrop-filter:blur(16px);border-top:1px solid rgba(255,255,255,.07);z-index:10;}
+.harr{width:54px;display:flex;align-items:center;justify-content:center;background:transparent;border:none;color:rgba(255,255,255,.4);cursor:pointer;flex-shrink:0;border-right:1px solid rgba(255,255,255,.07);transition:background var(--ease),color var(--ease);}
+.harr:hover{background:var(--red);color:#fff;}
+.harr-next{border-left:1px solid rgba(255,255,255,.07);border-right:none;order:99;}
+.htabs{flex:1;display:flex;align-items:stretch;}
+.htab{flex:1;display:flex;align-items:center;gap:12px;padding:0 18px;background:transparent;border:none;border-right:1px solid rgba(255,255,255,.07);cursor:pointer;position:relative;overflow:hidden;transition:background var(--ease);}
+.htab:last-child{border-right:none;}
+.htab:hover{background:rgba(255,255,255,.05);}
+.htab.on{background:rgba(204,0,0,.15);}
+.htab-img{width:52px;height:36px;object-fit:cover;border-radius:2px;opacity:.5;flex-shrink:0;transition:opacity var(--ease),filter var(--ease);filter:brightness(.7);}
+.htab.on .htab-img,.htab:hover .htab-img{opacity:1;filter:brightness(1);}
+.htab-brand{display:block;font-size:8px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red);opacity:.8;margin-bottom:2px;}
+.htab-name{display:block;font-size:12px;font-weight:600;color:rgba(255,255,255,.5);transition:color var(--ease);}
+.htab.on .htab-name,.htab:hover .htab-name{color:rgba(255,255,255,.9);}
+.htab::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:transparent;}
+.htab.on::after{background:linear-gradient(to right,var(--red) var(--p,0%),rgba(255,255,255,.06) var(--p,0%));}
+.hcount{display:flex;align-items:center;gap:3px;padding:0 20px;border-left:1px solid rgba(255,255,255,.07);flex-shrink:0;font-family:var(--fh);color:rgba(255,255,255,.3);font-size:12px;font-weight:700;}
+.hcount-cur{color:#fff;font-size:22px;}
+
+/* ─────────────────────────────────────
+   BRAND BAR
+───────────────────────────────────── */
+.brand-bar{border-bottom:1px solid var(--border);}
+.bb-in{display:flex;align-items:center;height:58px;}
+.bb-label{font-size:9.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--g5);padding-right:24px;border-right:1px solid var(--border);white-space:nowrap;flex-shrink:0;}
+.bb-logos{display:flex;flex:1;align-items:stretch;padding-left:24px;}
+.bb-logo{flex:1;display:flex;align-items:center;justify-content:center;padding:0 16px;border-right:1px solid var(--border);transition:background var(--ease);}
+.bb-logo:last-child{border-right:none;}
+.bb-logo:hover{background:var(--g1);}
+.bb-logo img{height:20px;width:auto;filter:grayscale(1) brightness(0);opacity:.4;transition:opacity var(--ease);}
+.bb-logo:hover img{opacity:.75;}
+
+/* ─────────────────────────────────────
+   SECTION HEADER
+───────────────────────────────────── */
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:36px;padding-bottom:20px;border-bottom:1px solid var(--border);}
+.sec-head-l{display:flex;flex-direction:column;gap:7px;}
+
+/* ─────────────────────────────────────
+   MODEL CARDS
+───────────────────────────────────── */
+.models-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:3px;overflow:hidden;}
+.mcard{background:#fff;display:block;transition:background var(--ease);cursor:pointer;}
+.mcard:hover{background:var(--g1);}
+.mcard-photo{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--black);}
+.mcard-photo img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;opacity:.9;}
+.mcard:hover .mcard-photo img{transform:scale(1.04);}
+.mcard-photo-grad{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.4) 0%,transparent 55%);}
+.mbadge{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font-size:8.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:3px 9px;border-radius:2px;}
+.mbadge-out{background:transparent;color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.32);}
+.mcard-body{padding:18px 20px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.mbrand{font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:4px;}
+.mname{font-family:var(--fh);font-size:20px;font-weight:700;color:var(--black);line-height:1.15;margin-bottom:7px;}
+.mspecs{display:flex;gap:7px;flex-wrap:wrap;}
+.spec-tag{font-size:11px;color:var(--g5);background:var(--g1);border:1px solid var(--border);padding:2px 8px;border-radius:2px;}
+
+/* ─────────────────────────────────────
+   TEST RIDE BANNER
+───────────────────────────────────── */
+.tr-banner{background:var(--red);padding:36px 0;}
+.tr-in{display:flex;align-items:center;justify-content:space-between;gap:32px;}
+.tr-title{font-family:var(--fh);font-size:clamp(22px,3vw,34px);font-weight:800;color:#fff;line-height:1.1;letter-spacing:-.01em;}
+.tr-sub{font-size:13px;color:rgba(255,255,255,.68);margin-top:6px;}
+.tr-btns{display:flex;gap:10px;flex-shrink:0;}
+
+/* ─────────────────────────────────────
+   USATO CARDS
+───────────────────────────────────── */
+.usato-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:3px;overflow:hidden;}
+.ucard{background:#fff;display:block;transition:background var(--ease);cursor:pointer;}
+.ucard:hover{background:var(--g1);}
+.ucard-photo{aspect-ratio:4/3;background:var(--g1);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.ucard-photo img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+.ucard:hover .ucard-photo img{transform:scale(1.04);}
+.ucard-photo-placeholder{font-size:48px;opacity:.2;}
+.ubadges{position:absolute;top:10px;left:10px;right:10px;display:flex;justify-content:space-between;}
+.badge-y{background:var(--black);color:#fff;font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:2px;}
+.badge-g{background:#fff;color:var(--red);font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:2px;border:1px solid currentColor;}
+.ucard-body{padding:16px 18px 18px;border-top:1px solid var(--border);}
+.ubrand{font-size:8.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:3px;}
+.uname{font-family:var(--fh);font-size:17px;font-weight:700;color:var(--black);margin-bottom:4px;}
+.umeta{font-size:11.5px;color:var(--g5);margin-bottom:14px;}
+.ufoot{display:flex;align-items:center;justify-content:space-between;padding-top:12px;border-top:1px solid var(--border);}
+.uprice{font-family:var(--fh);font-size:24px;font-weight:800;color:var(--black);line-height:1;}
+.uvat{font-size:10px;color:var(--g5);margin-top:2px;}
+
+/* ─────────────────────────────────────
+   BRAND PAGE CARDS
+───────────────────────────────────── */
+.brand-hero{background:var(--black);padding:60px 0;border-bottom:1px solid #222;}
+.brand-hero-in{display:flex;align-items:center;justify-content:space-between;gap:32px;}
+.brand-hero-logo img{height:40px;width:auto;filter:brightness(0) invert(1);opacity:.9;}
+.brand-hero-desc{font-size:14px;color:rgba(255,255,255,.55);max-width:480px;line-height:1.7;}
+
+/* ─────────────────────────────────────
+   PILLARS
+───────────────────────────────────── */
+.pillars{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border);border-radius:3px;overflow:hidden;}
+.pillar{padding:28px 24px;border-right:1px solid var(--border);background:#fff;transition:background var(--ease);}
+.pillar:last-child{border-right:none;}
+.pillar:hover{background:var(--g1);}
+.pillar-ic{width:36px;height:36px;background:var(--red-bg);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:14px;}
+.pillar-title{font-family:var(--fh);font-size:16px;font-weight:700;color:var(--black);margin-bottom:7px;line-height:1.2;}
+.pillar-desc{font-size:12.5px;color:var(--g5);line-height:1.7;}
+
+/* ─────────────────────────────────────
+   SHOWROOM / CONTATTI
+───────────────────────────────────── */
+.showroom-grid{display:grid;grid-template-columns:1fr 1fr;}
+.showroom-info{padding:56px 52px;border-right:1px solid var(--border);display:flex;flex-direction:column;gap:28px;justify-content:center;}
+.clist{display:flex;flex-direction:column;border:1px solid var(--border);border-radius:3px;overflow:hidden;}
+.citem{display:flex;align-items:flex-start;gap:14px;padding:14px 16px;border-bottom:1px solid var(--border);background:#fff;transition:background var(--ease);}
+.citem:last-child{border-bottom:none;}
+.citem:hover{background:var(--g1);}
+.cic{width:32px;height:32px;background:var(--red-bg);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.clbl{font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:3px;}
+.cval{font-size:13px;color:var(--black);line-height:1.55;}
+.cval a{color:var(--black);}
+.cval a:hover{color:var(--red);}
+.showroom-map{min-height:400px;position:relative;overflow:hidden;background:var(--g1);}
+.showroom-map iframe{position:absolute;inset:0;width:100%;height:100%;border:none;filter:grayscale(1) contrast(.92) brightness(1.04);transition:filter .3s;}
+.showroom-map:hover iframe{filter:grayscale(.3);}
+/* form */
+.contact-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px;}
+.form-field{display:flex;flex-direction:column;gap:5px;}
+.form-field.full{grid-column:span 2;}
+.form-field label{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--g5);}
+.form-field input,.form-field select,.form-field textarea{font-family:var(--fb);font-size:13px;color:var(--black);background:#fff;border:1px solid var(--border);border-radius:3px;padding:10px 13px;transition:border-color var(--ease),box-shadow var(--ease);width:100%;}
+.form-field input:focus,.form-field select:focus,.form-field textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(204,0,0,.08);}
+.form-field textarea{resize:vertical;min-height:100px;}
+.form-note{font-size:11px;color:var(--g5);grid-column:span 2;line-height:1.6;}
+
+/* ─────────────────────────────────────
+   PAGE HEROES (inner pages)
+───────────────────────────────────── */
+.page-hero{background:var(--black);padding:52px 0;position:relative;overflow:hidden;}
+.page-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(95deg,rgba(0,0,0,.7) 0%,transparent 70%);}
+.page-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;}
+.page-hero-body{position:relative;z-index:1;}
+.page-hero-eyebrow{font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:10px;}
+.page-hero-title{font-family:var(--fh);font-size:clamp(36px,6vw,64px);font-weight:900;color:#fff;line-height:.95;letter-spacing:-.02em;}
+.page-hero-sub{font-size:14px;color:rgba(255,255,255,.5);margin-top:14px;max-width:500px;line-height:1.65;}
+
+/* ─────────────────────────────────────
+   SHOP GRID
+───────────────────────────────────── */
+.shop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:3px;overflow:hidden;}
+.shop-card{background:#fff;padding:24px;transition:background var(--ease);cursor:pointer;}
+.shop-card:hover{background:var(--g1);}
+.shop-card-ico{font-size:36px;margin-bottom:14px;}
+.shop-card-title{font-family:var(--fh);font-size:18px;font-weight:700;color:var(--black);margin-bottom:7px;}
+.shop-card-desc{font-size:12.5px;color:var(--g5);line-height:1.7;margin-bottom:16px;}
+
+/* ─────────────────────────────────────
+   AZIENDA PAGE
+───────────────────────────────────── */
+.azienda-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.azienda-img{border-radius:3px;overflow:hidden;aspect-ratio:4/3;background:var(--g1);display:flex;align-items:center;justify-content:center;font-size:64px;opacity:.3;}
+.timeline{display:flex;flex-direction:column;gap:0;margin-top:8px;}
+.tl-item{display:flex;gap:20px;padding:18px 0;border-bottom:1px solid var(--border);}
+.tl-item:last-child{border-bottom:none;}
+.tl-year{font-family:var(--fh);font-size:18px;font-weight:800;color:var(--red);width:56px;flex-shrink:0;line-height:1.3;}
+.tl-text{font-size:13px;color:var(--g7);line-height:1.65;}
+.tl-text strong{color:var(--black);font-weight:600;}
+
+/* ─────────────────────────────────────
+   FOOTER
+───────────────────────────────────── */
+footer{background:var(--black);color:#aaa;margin-top:0;}
+.ft-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;padding:52px 0 44px;border-bottom:1px solid #1e1e1e;}
+.ft-logo{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.ft-logo-icon{width:130px;height:32px;opacity:.7;}
+.ft-logo-text{}
+.ft-logo-main{font-family:var(--fh);font-size:16px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:#fff;}
+.ft-logo-main span{color:var(--red);}
+.ft-logo-sub{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:#444;}
+.ft-desc{font-size:12px;color:#555;line-height:1.8;max-width:260px;margin-bottom:18px;}
+.ft-socials{display:flex;gap:8px;}
+.ft-soc{width:32px;height:32px;border:1px solid #222;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#444;transition:border-color var(--ease),color var(--ease);}
+.ft-soc:hover{border-color:var(--red);color:var(--red);}
+.ft-col-h{font-size:9.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#fff;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #1e1e1e;}
+.ft-links{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.ft-links a{font-size:12.5px;color:#444;transition:color var(--ease);}
+.ft-links a:hover{color:var(--red);}
+.ft-bottom{display:flex;justify-content:space-between;align-items:center;padding:16px 0;flex-wrap:wrap;gap:8px;}
+.ft-copy{font-size:11.5px;color:#333;}
+.ft-copy b{color:#555;font-weight:500;}
+.ft-legal{display:flex;gap:16px;}
+.ft-legal a{font-size:11px;color:#333;transition:color var(--ease);}
+.ft-legal a:hover{color:var(--red);}
+
+/* ─────────────────────────────────────
+   COOKIE
+───────────────────────────────────── */
+.cookie{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:500;background:var(--black);border:1px solid #2a2a2a;border-radius:6px;padding:14px 20px;display:flex;align-items:center;gap:20px;max-width:580px;width:calc(100% - 32px);box-shadow:0 8px 32px rgba(0,0,0,.3);transition:opacity .3s,transform .3s;}
+.cookie.gone{opacity:0;transform:translateX(-50%) translateY(12px);pointer-events:none;}
+.cookie-text{font-size:12px;color:#666;line-height:1.6;flex:1;}
+.cookie-text a{color:var(--red);text-decoration:underline;}
+.cookie-btns{display:flex;gap:8px;flex-shrink:0;}
+
+/* ─────────────────────────────────────
+   SCROLL REVEAL
+───────────────────────────────────── */
+.sr{opacity:0;transform:translateY(14px);transition:opacity .45s ease,transform .45s ease;}
+.sr.in{opacity:1;transform:none;}
+
+/* ─────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────── */
+@media(max-width:980px){
+  .nav-links,.nav-cta{display:none;}
+  .nav-burger{display:flex;}
+  .hero{height:72svh;min-height:460px;}
+  .hspecs{display:none;}
+  .models-grid{grid-template-columns:1fr;}
+  .usato-grid{grid-template-columns:1fr;}
+  .pillars{grid-template-columns:1fr 1fr;}
+  .showroom-grid{grid-template-columns:1fr;}
+  .showroom-info{padding:36px 24px;border-right:none;border-bottom:1px solid var(--border);}
+  .showroom-map{min-height:280px;}
+  .ft-grid{grid-template-columns:1fr 1fr;gap:28px;}
+  .tr-in{flex-direction:column;gap:20px;align-items:flex-start;}
+  .azienda-grid{grid-template-columns:1fr;}
+  .shop-grid{grid-template-columns:1fr 1fr;}
+  .htab-img{display:none;}
+  .htab{padding:0 14px;}
+  .contact-form{grid-template-columns:1fr;}
+  .form-field.full{grid-column:span 1;}
+  .form-note{grid-column:span 1;}
+}
+@media(max-width:600px){
+  .wrap{padding:0 16px;}
+  .pillars{grid-template-columns:1fr;}
+  .ft-grid{grid-template-columns:1fr;}
+  .hero-strip{height:70px;}
+  .harr{width:40px;}
+  .hcount{padding:0 12px;}
+  .htab-brand{display:none;}
+  .shop-grid{grid-template-columns:1fr;}
+  .section{padding:56px 0;}
+  .tb-info .tb-item:last-child{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════
+     TOPBAR
+═══════════════════════════════════ -->
+<div class="topbar">
+  <div class="wrap">
+    <div class="tb-in">
+      <div class="tb-info">
+        <span class="tb-item">📍Via Arnolfo, 2, Firenze FI</span>
+        <span class="tb-item">🕐 Lun–Ven <b>9:00–13:00 / 15:00–19:00</b></span>
+      </div>
+      <div class="tb-social">
+        <a href="https://www.facebook.com/MotoMorinifirenze" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.instagram.com/emporio_del_motociclo/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+     NAVBAR
+═══════════════════════════════════ -->
+<header>
+  <nav class="navbar" id="navbar">
+    <div class="wrap">
+      <div class="nav-in">
+
+        <!-- LOGO — SVG icona moto + testo -->
+        <a href="#" class="nav-logo" onclick="showPage('home');return false;" aria-label="Emporio del Motociclo Homepage">
+          <!-- Icona moto SVG costruita ad hoc, stile pulito -->
+          <svg class="logo-icon" viewBox="0 0 3000 1000" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <g fill="#F00"><path d="M715.469 155.84v36.425c0 14.998-2.946 24.462-8.838 28.39 -5.893 3.928-27.497 14.463-64.815 31.604 -37.317 17.141-73.117 37.317-107.399 60.529 13.213-19.284 25.265-33.568 36.157-42.853 10.891-9.284 25.622-20.89 44.191-34.817 -16.069-6.428-38.388-9.642-66.957-9.642 -44.281 0-92.043 8.749-143.288 26.247 -51.244 17.498-94.811 38.389-130.7 62.672 -35.889 24.283-53.834 44.638-53.834 61.065 0 8.57 5.446 15.623 16.338 21.158 10.891 5.535 28.39 9.821 52.494 12.856 24.105 3.035 54.191 5.089 90.258 6.16 36.068 1.071 80.527 1.607 133.379 1.607 38.567 0 63.386 1.428 74.456 4.285 11.071 2.857 16.606 9.464 16.606 19.82 0 13.212-6.517 28.3-19.552 45.263 -13.034 16.962-30.264 27.05-51.691 30.264 -33.21 5.357-59.636 9.91-79.277 13.659 -19.641 3.75-42.942 10.089-69.903 19.016 -26.962 8.928-56.869 21.784-89.723 38.568 -48.923 25.711-87.133 51.78-114.63 78.206 -27.497 26.425-41.246 49.816-41.246 70.171 0 17.498 10.577 30.019 29.461 40.977 84.1 48.801 304.301 57.012 436.461-56.585 7.648-6.857 24.119-15.161 13.862-1.726 -5.472 7.168-25.366 35.314-27.961 37.69 -9.695 8.874 34.675-28.045-5.262 26.426 -21.426 20.355-60.62 46.6-101.866 65.17 -41.245 18.569-86.24 33.389-134.985 44.459 -48.745 11.071-94.544 16.606-137.396 16.606 -49.638 0-90.705-11.874-123.201-35.621 -32.497-23.748-48.745-55.262-48.745-94.544 0-28.568 7.856-56.958 23.569-85.169 15.712-28.212 39.817-55.262 72.313-81.152 32.497-25.89 73.653-49.37 123.469-70.439 49.817-21.069 107.221-37.675 172.214-49.816 9.285-1.786 13.927-4.643 13.927-8.571 0-4.285-5.446-6.874-16.337-7.767 -10.892-.893-30.89-1.518-59.994-1.875s-54.726-1.607-76.867-3.749c-22.14-2.143-45.531-6.785-70.171-13.927 -25.354-7.857-44.906-21.605-58.654-41.246 -13.749-19.641-20.623-41.424-20.623-65.35 0-30.711 11.07-61.601 33.211-92.669 22.14-31.068 53.387-59.101 93.74-84.098 40.353-24.997 89.187-45.084 146.502-60.261C471.477 98.079 534.238 90.49 602.445 90.49c39.282 0 66.69 2.232 82.224 6.696 15.534 4.464 24.551 10.356 27.05 17.677 2.5 7.32 3.75 20.979 3.75 40.977Z"></path><path d="M751.258 433.349h59.773v19.056h-59.773c-4.71 0-8.676 1.611-11.899 4.834 -3.222 3.223-4.833 7.189-4.833 11.899v4.648c0 4.71 1.611 8.676 4.833 11.898 3.223 3.223 7.189 4.834 11.899 4.834h59.773v19.057h-59.773c-4.71 0-8.676 1.611-11.899 4.834 -3.222 3.222-4.833 7.188-4.833 11.898v4.555c0 4.71 1.611 8.676 4.833 11.899 3.223 3.223 7.189 4.834 11.899 4.834h145.388v19.056H751.258c-9.792 0-18.204-3.517-25.238-10.55 -7.034-7.034-10.551-15.447-10.551-25.239v-4.555c0-5.081 1.023-9.915 3.068-14.501s4.864-8.521 8.459-11.806c-3.595-3.347-6.414-7.282-8.459-11.806 -2.045-4.524-3.068-9.327-3.068-14.408v-4.648c0-9.792 3.517-18.205 10.551-25.239 7.034-7.033 15.446-10.55 25.238-10.55Zm114.525 0h4.648c5.082 0 9.885 1.038 14.409 3.114 4.524 2.076 8.459 4.911 11.806 8.505 3.346-3.594 7.297-6.429 11.852-8.505 4.555-2.076 9.373-3.114 14.455-3.114h4.555c9.792 0 18.204 3.517 25.238 10.55 7.034 7.034 10.551 15.447 10.551 25.239v97.513H944.24v-97.513c0-4.71-1.611-8.676-4.833-11.899 -3.223-3.223-7.189-4.834-11.899-4.834h-4.555c-4.71 0-8.676 1.611-11.899 4.834 -3.222 3.223-4.834 7.189-4.834 11.899v49.919h-19.056v-49.919c0-4.71-1.611-8.676-4.834-11.899 -3.223-3.223-7.189-4.834-11.899-4.834h-4.648c-4.71 0-8.676 1.611-11.898 4.834 -3.223 3.223-4.834 7.189-4.834 11.899v49.919h-18.964v-49.919c0-9.792 3.502-18.205 10.504-25.239 7.003-7.033 15.401-10.55 25.192-10.55Z"></path><path d="M978.356 433.349h53.823c6.446 0 12.596 1.255 18.453 3.764 5.856 2.51 10.922 5.903 15.199 10.179 4.276 4.276 7.669 9.343 10.179 15.199 2.509 5.857 3.764 12.007 3.764 18.452 0 6.446-1.255 12.596-3.764 18.453 -2.51 5.856-5.903 10.922-10.179 15.199 -4.277 4.276-9.343 7.669-15.199 10.179 -5.857 2.509-12.007 3.764-18.453 3.764h-34.766v38.113h-19.057v-57.076h53.823c7.995 0 14.75-2.774 20.265-8.32 5.516-5.547 8.274-12.317 8.274-20.312 0-7.994-2.758-14.749-8.274-20.265 -5.515-5.515-12.27-8.273-20.265-8.273h-53.823v-19.056Z"></path><path d="M1136.94 433.349h20.451c7.561 0 14.579 1.89 21.055 5.67 6.476 3.78 11.604 8.924 15.385 15.431 3.78 6.507 5.67 13.541 5.67 21.102v48.989c0 7.561-1.89 14.579-5.67 21.055 -3.781 6.476-8.909 11.605-15.385 15.385 -6.476 3.78-13.494 5.67-21.055 5.67h-20.451c-7.561 0-14.579-1.89-21.055-5.67 -6.476-3.78-11.605-8.909-15.385-15.385 -3.78-6.476-5.67-13.494-5.67-21.055v-48.989c0-7.561 1.89-14.595 5.67-21.102 3.78-6.507 8.909-11.651 15.385-15.431 6.476-3.78 13.494-5.67 21.055-5.67Zm0 19.056c-6.507 0-11.976 2.231-16.407 6.693 -4.431 4.462-6.647 9.947-6.647 16.454v48.989c0 6.507 2.216 11.976 6.647 16.407 4.431 4.431 9.9 6.647 16.407 6.647h20.451c6.507 0 11.992-2.216 16.454-6.647s6.693-9.9 6.693-16.407v-48.989c0-6.507-2.231-11.992-6.693-16.454s-9.947-6.693-16.454-6.693h-20.451Z"></path><path d="M1214.75 433.349h53.824c6.445 0 12.596 1.255 18.452 3.764 5.856 2.51 10.923 5.903 15.199 10.179 4.276 4.276 7.669 9.343 10.179 15.199 2.51 5.857 3.764 12.007 3.764 18.452 0 11.899-3.95 22.342-11.852 31.328 -7.901 8.986-17.677 14.284-29.328 15.896l40.344 38.484h-27.609l-39.786-38.113h-14.13v38.113h-19.057v-57.076h53.824c7.994 0 14.749-2.774 20.265-8.32 5.515-5.547 8.273-12.317 8.273-20.312 0-7.994-2.758-14.749-8.273-20.265 -5.516-5.515-12.271-8.273-20.265-8.273h-53.824v-19.056Z"></path><path d="M1331.23 433.349h19.057v133.303h-19.057Z"></path><path d="M1407.55 433.349H1428c7.561 0 14.579 1.89 21.055 5.67 6.476 3.78 11.604 8.924 15.385 15.431 3.78 6.507 5.67 13.541 5.67 21.102v48.989c0 7.561-1.89 14.579-5.67 21.055 -3.781 6.476-8.909 11.605-15.385 15.385 -6.476 3.78-13.494 5.67-21.055 5.67h-20.451c-7.561 0-14.579-1.89-21.055-5.67 -6.476-3.78-11.605-8.909-15.385-15.385 -3.78-6.476-5.67-13.494-5.67-21.055v-48.989c0-7.561 1.89-14.595 5.67-21.102 3.78-6.507 8.909-11.651 15.385-15.431 6.476-3.78 13.494-5.67 21.055-5.67Zm0 19.056c-6.507 0-11.976 2.231-16.407 6.693 -4.431 4.462-6.647 9.947-6.647 16.454v48.989c0 6.507 2.216 11.976 6.647 16.407 4.431 4.431 9.9 6.647 16.407 6.647H1428c6.507 0 11.992-2.216 16.454-6.647s6.693-9.9 6.693-16.407v-48.989c0-6.507-2.231-11.992-6.693-16.454s-9.947-6.693-16.454-6.693h-20.451Z"></path><path d="M1580.54 433.349h36.719c7.932 0 15.509 1.549 22.728 4.648 7.22 3.098 13.433 7.25 18.639 12.456 5.205 5.206 9.357 11.418 12.456 18.638 3.099 7.22 4.648 14.796 4.648 22.729v16.36c0 7.933-1.549 15.509-4.648 22.729 -3.099 7.22-7.251 13.432-12.456 18.638 -5.206 5.206-11.419 9.358-18.639 12.456 -7.219 3.099-14.796 4.648-22.728 4.648h-36.719V500h19.057v47.595h17.662c11.031 0 20.358-3.811 27.98-11.434 7.623-7.623 11.434-16.95 11.434-27.981v-16.36c0-11.031-3.811-20.358-11.434-27.981 -7.622-7.623-16.949-11.434-27.98-11.434h-36.719v-19.056Z"></path><path d="M1726.67 433.349h59.773v19.056h-59.773c-4.71 0-8.676 1.611-11.898 4.834 -3.223 3.223-4.834 7.189-4.834 11.899v4.648c0 4.71 1.611 8.676 4.834 11.898 3.222 3.223 7.188 4.834 11.898 4.834h59.773v19.057h-59.773c-4.71 0-8.676 1.611-11.898 4.834 -3.223 3.222-4.834 7.188-4.834 11.898v4.555c0 4.71 1.611 8.676 4.834 11.899 3.222 3.223 7.188 4.834 11.898 4.834h59.773v19.056h-59.773c-9.791 0-18.204-3.517-25.238-10.55 -7.034-7.034-10.551-15.447-10.551-25.239v-4.555c0-5.081 1.023-9.915 3.068-14.501s4.865-8.521 8.459-11.806c-3.594-3.347-6.414-7.282-8.459-11.806 -2.045-4.524-3.068-9.327-3.068-14.408v-4.648c0-9.792 3.517-18.205 10.551-25.239 7.034-7.033 15.447-10.55 25.238-10.55Z"></path><path d="M1801.41 433.349h19.057v114.246h76.133v19.056h-95.19V433.349Z"></path><path d="M2042.73 433.349h4.555c5.082 0 9.9 1.038 14.455 3.114 4.555 2.076 8.506 4.911 11.852 8.505 3.347-3.594 7.282-6.429 11.806-8.505 4.524-2.076 9.327-3.114 14.409-3.114h4.648c9.791 0 18.204 3.517 25.238 10.55 7.034 7.034 10.551 15.447 10.551 25.239v97.513h-19.057v-97.513c0-4.71-1.611-8.676-4.834-11.899 -3.222-3.223-7.188-4.834-11.898-4.834h-4.648c-4.71 0-8.676 1.611-11.899 4.834 -3.222 3.223-4.834 7.189-4.834 11.899v49.919h-19.056v-49.919c0-4.71-1.612-8.676-4.834-11.899 -3.223-3.223-7.189-4.834-11.899-4.834h-4.555c-4.71 0-8.676 1.611-11.899 4.834 -3.222 3.223-4.833 7.189-4.833 11.899v97.513h-19.057v-97.513c0-9.792 3.517-18.205 10.551-25.239 7.034-7.033 15.446-10.55 25.238-10.55Z"></path><path d="M2197.51 433.349h20.451c7.561 0 14.579 1.89 21.056 5.67 6.476 3.78 11.604 8.924 15.384 15.431 3.781 6.507 5.671 13.541 5.671 21.102v48.989c0 7.561-1.89 14.579-5.671 21.055 -3.78 6.476-8.908 11.605-15.384 15.385 -6.477 3.78-13.495 5.67-21.056 5.67h-20.451c-7.56 0-14.579-1.89-21.055-5.67 -6.476-3.78-11.604-8.909-15.384-15.385 -3.781-6.476-5.671-13.494-5.671-21.055v-48.989c0-7.561 1.89-14.595 5.671-21.102 3.78-6.507 8.908-11.651 15.384-15.431 6.476-3.78 13.495-5.67 21.055-5.67Zm0 19.056c-6.507 0-11.976 2.231-16.407 6.693 -4.431 4.462-6.646 9.947-6.646 16.454v48.989c0 6.507 2.215 11.976 6.646 16.407 4.431 4.431 9.9 6.647 16.407 6.647h20.451c6.508 0 11.992-2.216 16.454-6.647s6.693-9.9 6.693-16.407v-48.989c0-6.507-2.231-11.992-6.693-16.454s-9.946-6.693-16.454-6.693h-20.451Z"></path><path d="M2265.46 433.349h114.247v19.056H2265.46v-19.056Zm47.595 38.113h19.057v95.189h-19.057v-95.189Z"></path><path d="M2427.49 433.349h20.451c7.561 0 14.579 1.89 21.056 5.67 6.476 3.78 11.604 8.924 15.384 15.431 3.781 6.507 5.671 13.541 5.671 21.102v48.989c0 7.561-1.89 14.579-5.671 21.055 -3.78 6.476-8.908 11.605-15.384 15.385 -6.477 3.78-13.495 5.67-21.056 5.67h-20.451c-7.56 0-14.579-1.89-21.055-5.67 -6.476-3.78-11.604-8.909-15.384-15.385 -3.781-6.476-5.671-13.494-5.671-21.055v-48.989c0-7.561 1.89-14.595 5.671-21.102 3.78-6.507 8.908-11.651 15.384-15.431 6.476-3.78 13.495-5.67 21.055-5.67Zm0 19.056c-6.507 0-11.976 2.231-16.407 6.693 -4.431 4.462-6.646 9.947-6.646 16.454v48.989c0 6.507 2.215 11.976 6.646 16.407 4.431 4.431 9.9 6.647 16.407 6.647h20.451c6.507 0 11.992-2.216 16.454-6.647s6.693-9.9 6.693-16.407v-48.989c0-6.507-2.231-11.992-6.693-16.454s-9.947-6.693-16.454-6.693h-20.451Z"></path><path d="M2563.77 433.349h27.237v19.056h-27.237c-11.031 0-20.358 3.811-27.981 11.434 -7.622 7.623-11.434 16.95-11.434 27.981v16.36c0 11.031 3.812 20.358 11.434 27.981 7.623 7.623 16.95 11.434 27.981 11.434h27.237v19.056h-27.237c-7.933 0-15.509-1.549-22.728-4.648 -7.22-3.098-13.433-7.25-18.639-12.456 -5.205-5.206-9.358-11.418-12.456-18.638 -3.099-7.22-4.648-14.796-4.648-22.729v-16.36c0-7.933 1.549-15.509 4.648-22.729 3.098-7.22 7.251-13.432 12.456-18.638 5.206-5.206 11.419-9.358 18.639-12.456 7.219-3.099 14.795-4.648 22.728-4.648Z"></path><path d="M2606.16 433.349h19.057v133.303h-19.057Z"></path><path d="M2698.84 433.349h27.237v19.056h-27.237c-11.031 0-20.358 3.811-27.981 11.434 -7.622 7.623-11.433 16.95-11.433 27.981v16.36c0 11.031 3.811 20.358 11.433 27.981 7.623 7.623 16.95 11.434 27.981 11.434h27.237v19.056h-27.237c-7.932 0-15.509-1.549-22.728-4.648 -7.22-3.098-13.433-7.25-18.639-12.456 -5.205-5.206-9.357-11.418-12.456-18.638 -3.099-7.22-4.648-14.796-4.648-22.729v-16.36c0-7.933 1.549-15.509 4.648-22.729 3.099-7.22 7.251-13.432 12.456-18.638 5.206-5.206 11.419-9.358 18.639-12.456 7.219-3.099 14.796-4.648 22.728-4.648Z"></path><path d="M2741.23 433.349h19.057v114.246h76.133v19.056h-95.19V433.349Z"></path><path d="M2883.83 433.349h20.451c7.561 0 14.579 1.89 21.055 5.67 6.476 3.78 11.604 8.924 15.385 15.431 3.78 6.507 5.67 13.541 5.67 21.102v48.989c0 7.561-1.89 14.579-5.67 21.055 -3.781 6.476-8.909 11.605-15.385 15.385 -6.476 3.78-13.494 5.67-21.055 5.67h-20.451c-7.561 0-14.579-1.89-21.055-5.67 -6.476-3.78-11.605-8.909-15.385-15.385 -3.78-6.476-5.67-13.494-5.67-21.055v-48.989c0-7.561 1.89-14.595 5.67-21.102 3.78-6.507 8.909-11.651 15.385-15.431 6.476-3.78 13.494-5.67 21.055-5.67Zm0 19.056c-6.507 0-11.976 2.231-16.407 6.693 -4.431 4.462-6.647 9.947-6.647 16.454v48.989c0 6.507 2.216 11.976 6.647 16.407 4.431 4.431 9.9 6.647 16.407 6.647h20.451c6.507 0 11.992-2.216 16.454-6.647s6.693-9.9 6.693-16.407v-48.989c0-6.507-2.231-11.992-6.693-16.454s-9.947-6.693-16.454-6.693h-20.451Z"></path></g>
+          </svg>
+          
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#" onclick="showPage('azienda');return false;" id="nav-azienda">Azienda</a></li>
+          <li>
+            <a href="#" class="has-drop" id="nav-nuovo">Nuovo</a>
+            <div class="nav-drop">
+              <a href="#" onclick="showPage('voge');return false;">VOGE</a>
+              <a href="#" onclick="showPage('cfmoto');return false;">CF Moto</a>
+              <a href="#" onclick="showPage('kymco');return false;">Kymco</a>
+            </div>
+          </li>
+          <li><a href="#" onclick="showPage('usato');return false;" id="nav-usato">Usato</a></li>
+          <li><a href="#" onclick="showPage('shop');return false;" id="nav-shop">Shop</a></li>
+          <li><a href="#" onclick="showPage('contatti');return false;" id="nav-contatti">Contatti</a></li>
+        </ul>
+
+        <div class="nav-cta">
+          <a href="#" class="btn btn-red" onclick="showPage('contatti');return false;">Prenota Test Ride</a>
+        </div>
+
+        <!-- hamburger -->
+        <button class="nav-burger" id="burgerBtn" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu navigazione">
+  <button class="mobile-menu-close" id="mobileClose" aria-label="Chiudi menu">✕</button>
+  <a href="#" onclick="showPage('home');closeMobile();return false;">Home</a>
+  <a href="#" onclick="showPage('azienda');closeMobile();return false;">Azienda</a>
+  <a href="#" onclick="showPage('voge');closeMobile();return false;">Nuovo — VOGE</a>
+  <a href="#" onclick="showPage('cfmoto');closeMobile();return false;">Nuovo — CF Moto</a>
+  <a href="#" onclick="showPage('kymco');closeMobile();return false;">Nuovo — Kymco</a>
+  <a href="#" onclick="showPage('usato');closeMobile();return false;">Usato</a>
+  <a href="#" onclick="showPage('shop');closeMobile();return false;">Shop</a>
+  <a href="#" onclick="showPage('contatti');closeMobile();return false;">Contatti</a>
+  <a href="#" class="btn btn-red" onclick="showPage('contatti');closeMobile();return false;">Prenota Test Ride</a>
+</div>
+
+<!-- ═══════════════════════════════════
+     MAIN CONTENT (SPA pages)
+═══════════════════════════════════ -->
+<main id="mainContent">
+
+<!-- ──────────────── PAGE: HOME ──────────────── -->
+<div class="page active" id="page-home">
+
+  <!-- HERO SLIDER -->
+  <section class="hero" id="hero" aria-label="Modelli in evidenza">
+    <div class="hero-slides">
+
+      <!-- Slide 1 — VOGE Valico -->
+      <div class="hslide on" data-idx="0">
+        <img class="hslide-img" src="https://www.emporiodelmotociclo.com/images/h/voge-valico-900-dsx-768.jpg" alt="VOGE Valico 900 DSX" loading="eager">
+        <div class="hslide-grad" aria-hidden="true"></div>
+        <div class="hero-body"><div class="wrap" style="width:100%">
+          <div class="hero-content">
+            <span class="htag">Novità 2024</span>
+            <div class="hbrand">VOGE</div>
+            <h1 class="htitle">Valico<br>900 DSX</h1>
+            <p class="hsub">895cc bicilindrico · 95 CV<br>La nuova adventure di riferimento.</p>
+            <div class="hactions">
+              <a href="#" class="btn btn-red" onclick="showPage('contatti');return false;">Prenota test ride</a>
+              <a href="#" class="btn btn-ghost" onclick="showPage('voge');return false;">Scopri il modello</a>
+            </div>
+          </div>
+        </div></div>
+        <div class="hspecs" aria-hidden="true">
+          <div class="hspec-row"><div class="hspec-val">895<small>cc</small></div><div class="hspec-lbl">Cilindrata</div></div>
+          <div class="hspec-row"><div class="hspec-val">95<small>cv</small></div><div class="hspec-lbl">Potenza</div></div>
+          <div class="hspec-row"><div class="hspec-val" style="font-size:18px">ADV</div><div class="hspec-lbl">Categoria</div></div>
+        </div>
+      </div>
+
+      <!-- Slide 2 — CF Moto 700 -->
+      <div class="hslide" data-idx="1">
+        <img class="hslide-img" src="https://www.emporiodelmotociclo.com/images/4/cf-moto-700-cl-x-adv-768.jpg" alt="CF Moto 700 CL-X ADV" loading="lazy">
+        <div class="hslide-grad" aria-hidden="true"></div>
+        <div class="hero-body"><div class="wrap" style="width:100%">
+          <div class="hero-content">
+            <span class="htag">Test Ride disponibile</span>
+            <div class="hbrand">CF Moto</div>
+            <h1 class="htitle">700<br>CL-X ADV</h1>
+            <p class="hsub">693cc parallelo · 70 CV<br>Trail versatile per ogni strada.</p>
+            <div class="hactions">
+              <a href="#" class="btn btn-red" onclick="showPage('contatti');return false;">Prenota test ride</a>
+              <a href="#" class="btn btn-ghost" onclick="showPage('cfmoto');return false;">Scopri il modello</a>
+            </div>
+          </div>
+        </div></div>
+        <div class="hspecs" aria-hidden="true">
+          <div class="hspec-row"><div class="hspec-val">693<small>cc</small></div><div class="hspec-lbl">Cilindrata</div></div>
+          <div class="hspec-row"><div class="hspec-val">70<small>cv</small></div><div class="hspec-lbl">Potenza</div></div>
+          <div class="hspec-row"><div class="hspec-val" style="font-size:18px">TRAIL</div><div class="hspec-lbl">Categoria</div></div>
+        </div>
+      </div>
+
+      <!-- Slide 3 — VOGE SR4 -->
+      <div class="hslide" data-idx="2">
+        <img class="hslide-img" src="https://www.emporiodelmotociclo.com/images/e/voge-sr4-768.jpg" alt="VOGE SR4" loading="lazy">
+        <div class="hslide-grad" aria-hidden="true"></div>
+        <div class="hero-body"><div class="wrap" style="width:100%">
+          <div class="hero-content">
+            <span class="htag">Promo in corso</span>
+            <div class="hbrand">VOGE</div>
+            <h1 class="htitle">SR4<br>Max</h1>
+            <p class="hsub">350cc · Scooter premium<br>Scopri l'offerta esclusiva.</p>
+            <div class="hactions">
+              <a href="#" class="btn btn-red" onclick="showPage('contatti');return false;">Vedi la promo</a>
+              <a href="#" class="btn btn-ghost" onclick="showPage('voge');return false;">Scopri il modello</a>
+            </div>
+          </div>
+        </div></div>
+        <div class="hspecs" aria-hidden="true">
+          <div class="hspec-row"><div class="hspec-val">350<small>cc</small></div><div class="hspec-lbl">Cilindrata</div></div>
+          <div class="hspec-row"><div class="hspec-val" style="font-size:18px">SCO</div><div class="hspec-lbl">Scooter</div></div>
+          <div class="hspec-row"><div class="hspec-val" style="font-size:22px;color:var(--red)">%</div><div class="hspec-lbl">Promo</div></div>
+        </div>
+      </div>
+
+      <!-- Slide 4 — CF Moto MT800 -->
+      <div class="hslide" data-idx="3">
+        <img class="hslide-img" src="https://www.emporiodelmotociclo.com/images/0/cf-moto-mt800-768.jpg" alt="CF Moto MT 800" loading="lazy">
+        <div class="hslide-grad" aria-hidden="true"></div>
+        <div class="hero-body"><div class="wrap" style="width:100%">
+          <div class="hero-content">
+            <span class="htag">Test Ride disponibile</span>
+            <div class="hbrand">CF Moto</div>
+            <h1 class="htitle">MT<br>800</h1>
+            <p class="hsub">799cc twin · Naked aggressiva<br>Potenza e stile senza compromessi.</p>
+            <div class="hactions">
+              <a href="#" class="btn btn-red" onclick="showPage('contatti');return false;">Prenota test ride</a>
+              <a href="#" class="btn btn-ghost" onclick="showPage('cfmoto');return false;">Scopri il modello</a>
+            </div>
+          </div>
+        </div></div>
+        <div class="hspecs" aria-hidden="true">
+          <div class="hspec-row"><div class="hspec-val">799<small>cc</small></div><div class="hspec-lbl">Cilindrata</div></div>
+          <div class="hspec-row"><div class="hspec-val" style="font-size:18px">NAK</div><div class="hspec-lbl">Naked</div></div>
+          <div class="hspec-row"><div class="hspec-val">2<small>cil</small></div><div class="hspec-lbl">Motore</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- strip controls -->
+    <div class="hero-strip" role="tablist" aria-label="Seleziona modello">
+      <button class="harr" id="hPrev" aria-label="Modello precedente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <div class="htabs">
+        <button class="htab on" data-to="0" role="tab" aria-selected="true" aria-label="VOGE Valico 900 DSX">
+          <img class="htab-img" src="https://www.emporiodelmotociclo.com/images/h/voge-valico-900-dsx-768.jpg" alt="" loading="lazy">
+          <span><span class="htab-brand">VOGE</span><span class="htab-name">Valico 900 DSX</span></span>
+        </button>
+        <button class="htab" data-to="1" role="tab" aria-selected="false" aria-label="CF Moto 700 CL-X ADV">
+          <img class="htab-img" src="https://www.emporiodelmotociclo.com/images/4/cf-moto-700-cl-x-adv-768.jpg" alt="" loading="lazy">
+          <span><span class="htab-brand">CF Moto</span><span class="htab-name">700 CL-X ADV</span></span>
+        </button>
+        <button class="htab" data-to="2" role="tab" aria-selected="false" aria-label="VOGE SR4">
+          <img class="htab-img" src="https://www.emporiodelmotociclo.com/images/e/voge-sr4-768.jpg" alt="" loading="lazy">
+          <span><span class="htab-brand">VOGE</span><span class="htab-name">SR4 Max</span></span>
+        </button>
+        <button class="htab" data-to="3" role="tab" aria-selected="false" aria-label="CF Moto MT 800">
+          <img class="htab-img" src="https://www.emporiodelmotociclo.com/images/0/cf-moto-mt800-768.jpg" alt="" loading="lazy">
+          <span><span class="htab-brand">CF Moto</span><span class="htab-name">MT 800</span></span>
+        </button>
+      </div>
+      <button class="harr harr-next" id="hNext" aria-label="Modello successivo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+      <div class="hcount" aria-live="polite"><span class="hcount-cur" id="hCur">01</span><span style="opacity:.3;font-size:11px;margin:0 2px">/</span><span>04</span></div>
+    </div>
+  </section>
+
+  <!-- BRAND BAR -->
+  <div class="brand-bar">
+    <div class="wrap"><div class="bb-in">
+      <span class="bb-label">Distributore ufficiale</span>
+      <div class="bb-logos">
+        <a href="#" class="bb-logo" onclick="showPage('kymco');return false;" aria-label="Kymco">
+          <img src="https://www.emporiodelmotociclo.com/images/a/kymco_logo-292.png" alt="Kymco" loading="lazy">
+        </a>
+        <a href="#" class="bb-logo" onclick="showPage('voge');return false;" aria-label="VOGE">
+          <img src="https://www.emporiodelmotociclo.com/images/logo-voge-290-1.png" alt="VOGE" loading="lazy">
+        </a>
+        <a href="#" class="bb-logo" onclick="showPage('cfmoto');return false;" aria-label="CF Moto">
+          <img src="https://www.emporiodelmotociclo.com/images/logo-cfmoto-318-1.png" alt="CF Moto" loading="lazy">
+        </a>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- MODELLI -->
+  <section class="section" aria-labelledby="h-modelli">
+    <div class="wrap">
+      <div class="sec-head sr"><div class="sec-head-l"><span class="eyebrow">Catalogo 2024 / 2025</span><h2 class="h2" id="h-modelli">Modelli disponibili</h2></div><a href="#" class="link" onclick="showPage('voge');return false;">Vedi tutti</a></div>
+      <div class="models-grid">
+        <a href="#" class="mcard sr" onclick="showPage('voge');return false;" aria-label="VOGE Valico 900 DSX">
+          <div class="mcard-photo"><img src="https://www.emporiodelmotociclo.com/images/h/voge-valico-900-dsx-768.jpg" alt="VOGE Valico 900 DSX" loading="lazy"><div class="mcard-photo-grad" aria-hidden="true"></div><span class="mbadge">Novità 2024</span></div>
+          <div class="mcard-body"><div><div class="mbrand">VOGE</div><div class="mname">Valico 900 DSX</div><div class="mspecs"><span class="spec-tag">895cc</span><span class="spec-tag">95 CV</span><span class="spec-tag">Adventure</span></div></div><span class="link" aria-hidden="true">Scopri</span></div>
+        </a>
+        <a href="#" class="mcard sr" onclick="showPage('cfmoto');return false;" aria-label="CF Moto 700 CL-X ADV">
+          <div class="mcard-photo"><img src="https://www.emporiodelmotociclo.com/images/4/cf-moto-700-cl-x-adv-768.jpg" alt="CF Moto 700 CL-X ADV" loading="lazy"><div class="mcard-photo-grad" aria-hidden="true"></div><span class="mbadge mbadge-out">Test Ride</span></div>
+          <div class="mcard-body"><div><div class="mbrand">CF Moto</div><div class="mname">700 CL-X ADV</div><div class="mspecs"><span class="spec-tag">693cc</span><span class="spec-tag">70 CV</span><span class="spec-tag">Trail</span></div></div><span class="link" aria-hidden="true">Scopri</span></div>
+        </a>
+        <a href="#" class="mcard sr" onclick="showPage('voge');return false;" aria-label="VOGE SR4">
+          <div class="mcard-photo"><img src="https://www.emporiodelmotociclo.com/images/e/voge-sr4-768.jpg" alt="VOGE SR4" loading="lazy"><div class="mcard-photo-grad" aria-hidden="true"></div><span class="mbadge">Promo</span></div>
+          <div class="mcard-body"><div><div class="mbrand">VOGE</div><div class="mname">SR4 Max</div><div class="mspecs"><span class="spec-tag">350cc</span><span class="spec-tag">Scooter</span></div></div><span class="link" aria-hidden="true">Scopri</span></div>
+        </a>
+        <a href="#" class="mcard sr" onclick="showPage('cfmoto');return false;" aria-label="CF Moto MT 800">
+          <div class="mcard-photo"><img src="https://www.emporiodelmotociclo.com/images/0/cf-moto-mt800-768.jpg" alt="CF Moto MT 800" loading="lazy"><div class="mcard-photo-grad" aria-hidden="true"></div><span class="mbadge mbadge-out">Test Ride</span></div>
+          <div class="mcard-body"><div><div class="mbrand">CF Moto</div><div class="mname">MT 800</div><div class="mspecs"><span class="spec-tag">799cc</span><span class="spec-tag">Naked</span></div></div><span class="link" aria-hidden="true">Scopri</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEST RIDE BANNER -->
+  <div class="tr-banner"><div class="wrap"><div class="tr-in">
+    <div class="sr"><div class="tr-title">Siamo pronti ad accompagnarti<br>in ogni tuo viaggio.</div><p class="tr-sub">Test ride senza impegno — vieni a provare la moto che fa per te.</p></div>
+    <div class="tr-btns sr"><a href="#" class="btn btn-white" onclick="showPage('contatti');return false;">Prenota Test Ride</a><a href="#" class="btn btn-ghost" onclick="showPage('contatti');return false;">Vieni in showroom</a></div>
+  </div></div></div>
+
+  <!-- USATO PREVIEW -->
+  <section class="section section-alt" aria-labelledby="h-usato-prev">
+    <div class="wrap">
+      <div class="sec-head sr"><div class="sec-head-l"><span class="eyebrow">Selezionato e garantito</span><h2 class="h2" id="h-usato-prev">Moto usate</h2></div><a href="#" class="link" onclick="showPage('usato');return false;">Vedi tutto</a></div>
+      <div class="usato-grid">
+        <a href="#" class="ucard sr" onclick="showPage('usato');return false;"><div class="ucard-photo"><div class="ucard-photo-placeholder">🏍</div><div class="ubadges"><span class="badge-y">2022</span><span class="badge-g">Garantita</span></div></div><div class="ucard-body"><div class="ubrand">Honda</div><div class="uname">CB 650R</div><div class="umeta">8.200 km · Rosso</div><div class="ufoot"><div><div class="uprice">6.900 €</div><div class="uvat">IVA inclusa</div></div><span class="link">Dettagli</span></div></div></a>
+        <a href="#" class="ucard sr" onclick="showPage('usato');return false;"><div class="ucard-photo"><div class="ucard-photo-placeholder">🏍</div><div class="ubadges"><span class="badge-y">2021</span><span class="badge-g">Garantita</span></div></div><div class="ucard-body"><div class="ubrand">CF Moto</div><div class="uname">700 CL-X</div><div class="umeta">12.400 km · Nero</div><div class="ufoot"><div><div class="uprice">5.500 €</div><div class="uvat">IVA inclusa</div></div><span class="link">Dettagli</span></div></div></a>
+        <a href="#" class="ucard sr" onclick="showPage('usato');return false;"><div class="ucard-photo"><div class="ucard-photo-placeholder">🏍</div><div class="ubadges"><span class="badge-y">2023</span><span class="badge-g">Garantita</span></div></div><div class="ucard-body"><div class="ubrand">VOGE</div><div class="uname">500 DS</div><div class="umeta">3.100 km · Grigio</div><div class="ufoot"><div><div class="uprice">4.200 €</div><div class="uvat">IVA inclusa</div></div><span class="link">Dettagli</span></div></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILLARS -->
+  <section class="section" aria-labelledby="h-perche">
+    <div class="wrap">
+      <div class="sec-head sr"><div class="sec-head-l"><span class="eyebrow">I nostri valori</span><h2 class="h2" id="h-perche">Perché sceglierci</h2></div></div>
+      <div class="pillars">
+        <div class="pillar sr"><div class="pillar-ic">🏆</div><div class="pillar-title">Esperienza decennale</div><p class="pillar-desc">Anni di passione per le due ruote e conoscenza approfondita di ogni modello.</p></div>
+        <div class="pillar sr"><div class="pillar-ic">🔧</div><div class="pillar-title">Assistenza ufficiale</div><p class="pillar-desc">Officina autorizzata con ricambi originali. Tagliandi, revisioni e garanzia costruttore.</p></div>
+        <div class="pillar sr"><div class="pillar-ic">💳</div><div class="pillar-title">Finanziamenti</div><p class="pillar-desc">Soluzioni flessibili e personalizzate. Permuta e ritiro usato inclusi.</p></div>
+        <div class="pillar sr"><div class="pillar-ic">📍</div><div class="pillar-title">Showroom Firenze</div><p class="pillar-desc">Vieni senza impegno. Ti aspettiamo per una consulenza personalizzata.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOWROOM MAP -->
+  <section class="showroom-grid" aria-labelledby="h-show">
+    <div class="showroom-info">
+      <div class="sr"><span class="eyebrow">Dove siamo</span><h2 class="h2" id="h-show" style="margin-top:8px">Showroom<br>Firenze</h2></div>
+      <div class="clist sr">
+        <div class="citem"><div class="cic">📍</div><div><div class="clbl">Indirizzo</div><div class="cval">Via Arnolfo, 2, 50121 Firenze (FI)</div></div></div>
+        <div class="citem"><div class="cic">🕐</div><div><div class="clbl">Orari</div><div class="cval">Lun–Ven: 9:00–13:00 / 15:00–19:00<br>Sabato: 9:00–13:00</div></div></div>
+        <div class="citem"><div class="cic">📞</div><div><div class="clbl">Telefono</div><div class="cval"><a href="tel:+39055XXXXXXX">+39 055 XXX XXXX</a></div></div></div>
+      </div>
+      <div class="sr" style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="https://www.google.com/maps/place/Emporio+del+Motociclo+Firenze" target="_blank" rel="noopener" class="btn btn-red">Indicazioni stradali</a>
+        <a href="#" class="btn btn-outline" onclick="showPage('contatti');return false;">Contattaci</a>
+      </div>
+    </div>
+    <div class="showroom-map" aria-label="Mappa showroom">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2879.8!2d11.2771074!3d43.7668205!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3Ae9108beb851e74d5!2sEmporio+del+Motociclo+Firenze!5e0!3m2!1sit!2sit!4v1" loading="lazy" allowfullscreen title="Mappa Emporio del Motociclo Firenze" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </section>
+
+</div><!-- /page-home -->
+
+<!-- ──────────────── PAGE: AZIENDA ──────────────── -->
+<div class="page" id="page-azienda">
+  <div class="page-hero">
+    <img class="page-hero-img" src="https://www.emporiodelmotociclo.com/images/h/voge-valico-900-dsx-768.jpg" alt="" aria-hidden="true">
+    <div class="wrap"><div class="page-hero-body">
+      <div class="page-hero-eyebrow">Chi siamo</div>
+      <h1 class="page-hero-title">Emporio<br>del Motociclo</h1>
+      <p class="page-hero-sub">La tua concessionaria di riferimento a Firenze per VOGE, CF Moto e Kymco.</p>
+    </div></div>
+  </div>
+  <section class="section"><div class="wrap">
+    <div class="azienda-grid">
+      <div class="sr">
+        <span class="eyebrow">La nostra storia</span>
+        <h2 class="h2" style="margin-top:8px;margin-bottom:20px">Passione per<br>le due ruote</h2>
+        <p style="color:var(--g7);line-height:1.8;margin-bottom:20px;">Emporio del Motociclo nasce a Firenze dalla passione di chi ha fatto delle moto una ragione di vita. Siamo concessionari ufficiali VOGE, CF Moto e Kymco, e offriamo un servizio completo che va dalla vendita all'assistenza post-vendita.</p>
+        <p style="color:var(--g7);line-height:1.8;margin-bottom:32px;">Il nostro team di tecnici certificati garantisce manutenzione di qualità con ricambi originali. La nostra filosofia è semplice: ogni cliente merita la moto giusta e un supporto che duri nel tempo.</p>
+        <a href="#" class="btn btn-red" onclick="showPage('contatti');return false;">Vieni a trovarci</a>
+      </div>
+      <div>
+        <div class="azienda-img sr" style="opacity: 1;">
+  <img src="https://images.pexels.com/photos/30330947/pexels-photo-30330947.jpeg" alt="Il team di Emporio del Motociclo" style="width: 100%; height: 100%; object-fit: cover;">
+</div>
+        <div class="timeline sr" style="margin-top:28px;">
+          <div class="tl-item"><div class="tl-year">1995</div><div class="tl-text"><strong>Apertura</strong> del primo showroom a Firenze. Prime collaborazioni con brand asiatici emergenti.</div></div>
+          <div class="tl-item"><div class="tl-year">2010</div><div class="tl-text">Diventiamo <strong>concessionari ufficiali Kymco</strong>, uno dei brand scooter più affidabili al mondo.</div></div>
+          <div class="tl-item"><div class="tl-year">2019</div><div class="tl-text">Accordo con <strong>CF Moto</strong>: trail e naked di nuova generazione entrano nel nostro catalogo.</div></div>
+          <div class="tl-item"><div class="tl-year">2023</div><div class="tl-text">Partnership con <strong>VOGE</strong>: adventure bike premium con tecnologia di riferimento europeo.</div></div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+  <div class="tr-banner"><div class="wrap"><div class="tr-in">
+    <div><div class="tr-title">Vieni a conoscerci</div><p class="tr-sub">Siamo in Via Arnolfo, 2, 50121 Firenze.</p></div>
+    <div class="tr-btns"><a href="#" class="btn btn-white" onclick="showPage('contatti');return false;">Contattaci</a></div>
+  </div></div></div>
+</div>
+
+<!-- ──────────────── PAGE: VOGE ──────────────── -->
+<div class="page" id="page-voge">
+  <div class="page-hero">
+    <img class="page-hero-img" src="https://www.emporiodelmotociclo.com/images/h/voge-valico-900-dsx-768.jpg" alt="" aria-hidden="true">
+    <div class="wrap"><div class="page-hero-body">
+      <div class="page-hero-eyebrow">Concessionario Ufficiale</div>
+      <h1 class="page-hero-title">VOGE</h1>
+      <p class="page-hero-sub">Adventure, naked e scooter. Tecnologia premium, stile europeo, prezzi accessibili.</p>
+    </div></div>
+  </div>
+  <div class="brand-hero" style="padding:28px 0;"><div class="wrap"><div class="brand-hero-in">
+    <div class="brand-hero-logo"><img src="https://www.emporiodelmotociclo.com/images/logo-voge-290-1.png" alt="VOGE" loading="lazy"></div>
+    <p class="brand-hero-desc">VOGE è il brand premium di Loncin Motor, con motori di derivazione BMW. Adventure, naked e scooter con tecnologia di alto livello a prezzi competitivi.</p>
+    <a href="#" class="btn btn-red" onclick="showPage('contatti');return false;">Prenota test ride</a>
+  </div></div></div>
+  <section class="section"><div class="wrap">
+    <div class="sec-head sr"><div class="sec-head-l"><span class="eyebrow">VOGE — Gamma 2024/2025</span><h2 class="h2">Modelli disponibili</h2></div></div>
+    <div class="models-grid">
+      <div class="mcard sr" onclick="showPage('contatti')">
+        <div class="mcard-photo"><img src="https://www.emporiodelmotociclo.com/images/h/voge-valico-900-dsx-768.jpg" alt="VOGE Valico 900 DSX" loading="lazy"><div class="mcard-photo-grad"></div><span class="mbadge">Novità 2024</span></div>
+        <div class="mcard-body"><div><div class="mbrand">VOGE</div><div class="mname">Valico 900 DSX</div><div class="mspecs"><span class="spec-tag">895cc</span><span class="spec-tag">95 CV</span><span class="spec-tag">Adventure</span><span class="spec-tag">Bicilindrico</span></div></div><span class="link" aria-hidden="true">Richiedi info</span></div>
+      </div>
+      <div class="mcard sr" onclick="showPage('contatti')">
+        <div class="mcard-photo"><img src="https://www.emporiodelmotociclo.com/images/e/voge-sr4-768.jpg" alt="VOGE SR4" loading="lazy"><div class="mcard-photo-grad"></div><span class="mbadge">Promo</span></div>
+        <div class="mcard-body"><div><div class="mbrand">VOGE</div><div class="mname">SR4 Max</div><div class="mspecs"><span class="spec-tag">350cc</span><span class="spec-tag">Scooter</span><span class="spec-tag">Promo</span></div></div><span class="link" aria-hidden="true">Vedi promo</span></div>
+      </div>
+    </div>
+  </div></section>
+  <div class="tr-banner"><div class="wrap"><div class="tr-in">
+    <div><div class="tr-title">Prova VOGE prima di acquistare</div><p class="tr-sub">Test ride disponibili su tutti i modelli. Prenota ora.</p></div>
+    <div class="tr-btns"><a href="#" class="btn btn-white" onclick="showPage('contatti');return false;">Prenota Test Ride</a></div>
+  </div></div></div>
+</div>
+
+<!-- ──────────────── PAGE: CF MOTO ──────────────── -->
+<div class="page" id="page-cfmoto">
+  <div class="page-hero">
+    <img class="page-hero-img" src="https://www.emporiodelmotociclo.com/images/4/cf-moto-700-cl-x-adv-768.jpg" alt="" aria-hidden="true">
+    <div class="wrap"><div class="page-hero-body">
+      <div class="page-hero-eyebrow">Concessionario Ufficiale</div>
+      <h1 class="page-hero-title">CF Moto</h1>
+      <p class="page-hero-sub">Trail, naked e adventure. Design aggressivo, motori moderni, affidabilità comprovata.</p>
+    </div></div>
+  </div>
+  <div class="brand-hero" style="padding:28px 0;"><div class="wrap"><div class="brand-hero-in">
+    <div class="brand-hero-logo"><img src="https://www.emporiodelmotociclo.com/images/logo-cfmoto-318-1.png" alt="CF Moto" loading="lazy"></div>
+    <p class="brand-hero-desc">CF Moto propone una gamma completa di moto trail, naked e adventure con tecnologia moderna e motorizzazioni parallele di ultima generazione. Design europeo, qualità taiwanese.</p>
+    <a href="#" class="btn btn-red" onclick="showPage('contatti');return false;">Prenota test ride</a>
+  </div></div></div>
+  <section class="section"><div class="wrap">
+    <div class="sec-head sr"><div class="sec-head-l"><span class="eyebrow">CF Moto — Gamma 2024/2025</span><h2 class="h2">Modelli disponibili</h2></div></div>
+    <div class="models-grid">
+      <div class="mcard sr" onclick="showPage('contatti')">
+        <div class="mcard-photo"><img src="https://www.emporiodelmotociclo.com/images/4/cf-moto-700-cl-x-adv-768.jpg" alt="CF Moto 700 CL-X ADV" loading="lazy"><div class="mcard-photo-grad"></div><span class="mbadge mbadge-out">Test Ride</span></div>
+        <div class="mcard-body"><div><div class="mbrand">CF Moto</div><div class="mname">700 CL-X ADV</div><div class="mspecs"><span class="spec-tag">693cc</span><span class="spec-tag">70 CV</span><span class="spec-tag">Trail ADV</span></div></div><span class="link">Richiedi info</span></div>
+      </div>
+      <div class="mcard sr" onclick="showPage('contatti')">
+        <div class="mcard-photo"><img src="https://www.emporiodelmotociclo.com/images/0/cf-moto-mt800-768.jpg" alt="CF Moto MT 800" loading="lazy"><div class="mcard-photo-grad"></div><span class="mbadge mbadge-out">Test Ride</span></div>
+        <div class="mcard-body"><div><div class="mbrand">CF Moto</div><div class="mname">MT 800</div><div class="mspecs"><span class="spec-tag">799cc</span><span class="spec-tag">Naked</span><span class="spec-tag">Twin</span></div></div><span class="link">Richiedi info</span></div>
+      </div>
+    </div>
+  </div></section>
+  <div class="tr-banner"><div class="wrap"><div class="tr-in">
+    <div><div class="tr-title">Prova CF Moto prima di acquistare</div><p class="tr-sub">Test ride disponibili su tutti i modelli. Prenota ora.</p></div>
+    <div class="tr-btns"><a href="#" class="btn btn-white" onclick="showPage('contatti');return false;">Prenota Test Ride</a></div>
+  </div></div></div>
+</div>
+
+<!-- ──────────────── PAGE: KYMCO ──────────────── -->
+<div class="page" id="page-kymco">
+  <div class="page-hero">
+    <img class="page-hero-img" src="https://www.emporiodelmotociclo.com/images/h/voge-valico-900-dsx-768.jpg" alt="" aria-hidden="true">
+    <div class="wrap"><div class="page-hero-body">
+      <div class="page-hero-eyebrow">Concessionario Ufficiale</div>
+      <h1 class="page-hero-title">Kymco</h1>
+      <p class="page-hero-sub">Scooter e moto sportive di qualità taiwanese. Affidabilità, tecnologia e stile urbano.</p>
+    </div></div>
+  </div>
+  <div class="brand-hero" style="padding:28px 0;"><div class="wrap"><div class="brand-hero-in">
+    <div class="brand-hero-logo"><img src="https://www.emporiodelmotociclo.com/images/a/kymco_logo-292.png" alt="Kymco" loading="lazy"></div>
+    <p class="brand-hero-desc">Kymco è uno dei più importanti produttori mondiali di scooter e moto. Qualità taiwanese certificata, ampia rete di assistenza e ricambi sempre disponibili.</p>
+    <a href="#" class="btn btn-red" onclick="showPage('contatti');return false;">Richiedi informazioni</a>
+  </div></div></div>
+  <section class="section"><div class="wrap">
+    <div class="sec-head sr"><div class="sec-head-l"><span class="eyebrow">Kymco — Gamma disponibile</span><h2 class="h2">Scooter e moto</h2></div></div>
+    <div style="text-align:center;padding:48px;color:var(--g5);border:1px solid var(--border);border-radius:3px;font-size:14px;">
+      🏍 Gamma Kymco disponibile in showroom.<br>Contattaci per disponibilità e prezzi aggiornati.
+    </div>
+    <div style="margin-top:24px;text-align:center;"><a href="#" class="btn btn-red" onclick="showPage('contatti');return false;">Contattaci per informazioni</a></div>
+  </div></section>
+</div>
+
+<!-- ──────────────── PAGE: USATO ──────────────── -->
+<div class="page" id="page-usato">
+  <div class="page-hero">
+    <img class="page-hero-img" src="https://www.emporiodelmotociclo.com/images/4/cf-moto-700-cl-x-adv-768.jpg" alt="" aria-hidden="true">
+    <div class="wrap"><div class="page-hero-body">
+      <div class="page-hero-eyebrow">Usato certificato</div>
+      <h1 class="page-hero-title">Moto Usate<br>Garantite</h1>
+      <p class="page-hero-sub">Ogni moto usata è ispezionata, certificata e garantita dal nostro team tecnico.</p>
+    </div></div>
+  </div>
+  <section class="section"><div class="wrap">
+    <div class="sec-head sr"><div class="sec-head-l"><span class="eyebrow">Stock disponibile</span><h2 class="h2">Usato in vendita</h2></div></div>
+    <div class="usato-grid">
+      <div class="ucard sr"><div class="ucard-photo"><img src="https://media.annunci.insella.it/sites/default/files/styles/large/public/annuncio-galleria/45494/810905/honda-cb-650-r-400749-4905941.jpg" alt="Honda CB 650R Usata" loading="lazy">
+  <div class="ubadges"><span class="badge-y">2022</span><span class="badge-g">Garantita</span></div><div class="ubadges"><span class="badge-y">2022</span><span class="badge-g">Garantita</span></div></div><div class="ucard-body"><div class="ubrand">Honda</div><div class="uname">CB 650R</div><div class="umeta">8.200 km · Rosso · ABS</div><div class="ufoot"><div><div class="uprice">6.900 €</div><div class="uvat">IVA inclusa</div></div><a href="#" class="link" onclick="showPage('contatti');return false;">Richiedi</a></div></div></div>
+      <div class="ucard sr"><div class="ucard-photo"><div class="ucard-photo-placeholder">🏍</div><div class="ubadges"><span class="badge-y">2021</span><span class="badge-g">Garantita</span></div></div><div class="ucard-body"><div class="ubrand">CF Moto</div><div class="uname">700 CL-X</div><div class="umeta">12.400 km · Nero</div><div class="ufoot"><div><div class="uprice">5.500 €</div><div class="uvat">IVA inclusa</div></div><a href="#" class="link" onclick="showPage('contatti');return false;">Richiedi</a></div></div></div>
+      <div class="ucard sr"><div class="ucard-photo"><div class="ucard-photo-placeholder">🏍</div><div class="ubadges"><span class="badge-y">2023</span><span class="badge-g">Garantita</span></div></div><div class="ucard-body"><div class="ubrand">VOGE</div><div class="uname">500 DS</div><div class="umeta">3.100 km · Grigio</div><div class="ufoot"><div><div class="uprice">4.200 €</div><div class="uvat">IVA inclusa</div></div><a href="#" class="link" onclick="showPage('contatti');return false;">Richiedi</a></div></div></div>
+      <div class="ucard sr"><div class="ucard-photo"><div class="ucard-photo-placeholder">🏍</div><div class="ubadges"><span class="badge-y">2020</span><span class="badge-g">Garantita</span></div></div><div class="ucard-body"><div class="ubrand">Kymco</div><div class="uname">AK 550</div><div class="umeta">6.800 km · Bianco</div><div class="ufoot"><div><div class="uprice">5.200 €</div><div class="uvat">IVA inclusa</div></div><a href="#" class="link" onclick="showPage('contatti');return false;">Richiedi</a></div></div></div>
+      <div class="ucard sr"><div class="ucard-photo"><div class="ucard-photo-placeholder">🏍</div><div class="ubadges"><span class="badge-y">2022</span><span class="badge-g">Garantita</span></div></div><div class="ucard-body"><div class="ubrand">CF Moto</div><div class="uname">300 NK</div><div class="umeta">4.500 km · Nero</div><div class="ufoot"><div><div class="uprice">2.900 €</div><div class="uvat">IVA inclusa</div></div><a href="#" class="link" onclick="showPage('contatti');return false;">Richiedi</a></div></div></div>
+      <div class="ucard sr"><div class="ucard-photo"><div class="ucard-photo-placeholder">🏍</div><div class="ubadges"><span class="badge-y">2019</span><span class="badge-g">Garantita</span></div></div><div class="ucard-body"><div class="ubrand">VOGE</div><div class="uname">300 AC</div><div class="umeta">9.200 km · Rosso</div><div class="ufoot"><div><div class="uprice">2.100 €</div><div class="uvat">IVA inclusa</div></div><a href="#" class="link" onclick="showPage('contatti');return false;">Richiedi</a></div></div></div>
+    </div>
+    <p style="text-align:center;margin-top:28px;color:var(--g5);font-size:13px;">Disponibilità soggetta a variazioni. Contattaci per lo stock aggiornato.</p>
+  </div></section>
+</div>
+
+<!-- ──────────────── PAGE: SHOP ──────────────── -->
+<div class="page" id="page-shop">
+  <div class="page-hero">
+    <img class="page-hero-img" src="https://www.emporiodelmotociclo.com/images/0/cf-moto-mt800-768.jpg" alt="" aria-hidden="true">
+    <div class="wrap"><div class="page-hero-body">
+      <div class="page-hero-eyebrow">Accessori e ricambi</div>
+      <h1 class="page-hero-title">Shop</h1>
+      <p class="page-hero-sub">Caschi, abbigliamento, accessori tecnici e ricambi originali per la tua moto.</p>
+    </div></div>
+  </div>
+  <section class="section"><div class="wrap">
+    <div class="sec-head sr"><div class="sec-head-l"><span class="eyebrow">Categorie</span><h2 class="h2">Cosa trovi in negozio</h2></div></div>
+    <div class="shop-grid">
+      <div class="shop-card sr"><div class="shop-card-ico">⛑️</div><h3 class="shop-card-title">Caschi</h3><p class="shop-card-desc">Caschi omologati di tutti i tipi: integrali, jet, modulari. Le migliori marche ai prezzi più competitivi.</p><a href="#" class="btn btn-outline" onclick="showPage('contatti');return false;">Richiedi info</a></div>
+      <div class="shop-card sr"><div class="shop-card-ico">🧥</div><h3 class="shop-card-title">Abbigliamento</h3><p class="shop-card-desc">Giacche, pantaloni, guanti e stivali tecnici omologati CE. Sicurezza e stile per ogni stagione.</p><a href="#" class="btn btn-outline" onclick="showPage('contatti');return false;">Richiedi info</a></div>
+      <div class="shop-card sr"><div class="shop-card-ico">🔧</div><h3 class="shop-card-title">Ricambi originali</h3><p class="shop-card-desc">Ricambi originali per VOGE, CF Moto e Kymco. Disponibilità immediata su tutti i modelli in gamma.</p><a href="#" class="btn btn-outline" onclick="showPage('contatti');return false;">Richiedi info</a></div>
+      <div class="shop-card sr"><div class="shop-card-ico">🛡️</div><h3 class="shop-card-title">Protezioni</h3><p class="shop-card-desc">Protezioni articolari, back protector, ginocchiere. Sicurezza attiva per tutti i tipi di guida.</p><a href="#" class="btn btn-outline" onclick="showPage('contatti');return false;">Richiedi info</a></div>
+      <div class="shop-card sr"><div class="shop-card-ico">💡</div><h3 class="shop-card-title">Accessori moto</h3><p class="shop-card-desc">Borse, navigatori, antifurti, cavalletti, cover e molto altro. Personalizza la tua moto.</p><a href="#" class="btn btn-outline" onclick="showPage('contatti');return false;">Richiedi info</a></div>
+      <div class="shop-card sr"><div class="shop-card-ico">🔩</div><h3 class="shop-card-title">Lubrificanti</h3><p class="shop-card-desc">Oli motore, trasmissione, freni. Prodotti certificati compatibili con tutti i brand che trattiamo.</p><a href="#" class="btn btn-outline" onclick="showPage('contatti');return false;">Richiedi info</a></div>
+    </div>
+    <div style="margin-top:36px;text-align:center;background:var(--g1);border:1px solid var(--border);border-radius:3px;padding:32px;">
+      <p style="font-size:14px;color:var(--g7);margin-bottom:16px;">Per disponibilità e prezzi aggiornati, contattaci direttamente o vieni in showroom.</p>
+      <a href="#" class="btn btn-red" onclick="showPage('contatti');return false;">Contatta il negozio</a>
+    </div>
+  </div></section>
+</div>
+
+<!-- ──────────────── PAGE: CONTATTI ──────────────── -->
+<div class="page" id="page-contatti">
+  <div class="page-hero">
+    <img class="page-hero-img" src="https://www.emporiodelmotociclo.com/images/e/voge-sr4-768.jpg" alt="" aria-hidden="true">
+    <div class="wrap"><div class="page-hero-body">
+      <div class="page-hero-eyebrow">Siamo qui per te</div>
+      <h1 class="page-hero-title">Contatti</h1>
+      <p class="page-hero-sub">Prenota un test ride, richiedi informazioni o vieni a trovarci in showroom.</p>
+    </div></div>
+  </div>
+  <section class="section"><div class="wrap">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;" class="contact-2col">
+      <!-- Form -->
+      <div class="sr">
+        <span class="eyebrow">Scrivi o prenota</span>
+        <h2 class="h2" style="margin-top:8px;margin-bottom:24px">Invia un messaggio</h2>
+        <form class="contact-form" onsubmit="handleForm(event)">
+          <div class="form-field"><label for="cf-nome">Nome e Cognome</label><input type="text" id="cf-nome" placeholder="Mario Rossi" required></div>
+          <div class="form-field"><label for="cf-tel">Telefono</label><input type="tel" id="cf-tel" placeholder="+39 XXX XXX XXXX"></div>
+          <div class="form-field full"><label for="cf-email">Email</label><input type="email" id="cf-email" placeholder="mario@esempio.it" required></div>
+          <div class="form-field full"><label for="cf-oggetto">Oggetto</label>
+            <select id="cf-oggetto">
+              <option value="">Seleziona...</option>
+              <option>Prenota test ride — VOGE Valico 900 DSX</option>
+              <option>Prenota test ride — CF Moto 700 CL-X ADV</option>
+              <option>Prenota test ride — VOGE SR4</option>
+              <option>Prenota test ride — CF Moto MT 800</option>
+              <option>Informazioni su moto nuova</option>
+              <option>Informazioni su moto usata</option>
+              <option>Assistenza e officina</option>
+              <option>Shop e accessori</option>
+              <option>Altro</option>
+            </select>
+          </div>
+          <div class="form-field full"><label for="cf-msg">Messaggio</label><textarea id="cf-msg" placeholder="Scrivi qui il tuo messaggio..."></textarea></div>
+          <p class="form-note">I dati inviati saranno trattati secondo la nostra <a href="#" style="color:var(--red)">informativa privacy</a>. Non utilizziamo i tuoi dati per finalità di marketing senza consenso.</p>
+          <div style="grid-column:span 2;"><button type="submit" class="btn btn-red" style="width:100%;justify-content:center;padding:14px;">Invia messaggio →</button></div>
+        </form>
+        <div id="form-success" style="display:none;background:var(--red-bg);border:1px solid rgba(204,0,0,.2);border-radius:3px;padding:20px;margin-top:16px;color:var(--red);font-size:13px;line-height:1.6;">
+          ✅ <strong>Messaggio inviato!</strong><br>Ti risponderemo entro 24 ore lavorative.
+        </div>
+      </div>
+      <!-- Info -->
+      <div class="sr">
+        <span class="eyebrow">Dove siamo</span>
+        <h2 class="h2" style="margin-top:8px;margin-bottom:24px">Showroom</h2>
+        <div class="clist">
+          <div class="citem"><div class="cic">📍</div><div><div class="clbl">Indirizzo</div><div class="cval"> Via Arnolfo, 2, 50121 Firenze (FI)</div></div></div>
+          <div class="citem"><div class="cic">🕐</div><div><div class="clbl">Orari</div><div class="cval">Lunedì – Venerdì: 9:00–13:00 / 15:00–19:00<br>Sabato: 9:00–13:00<br>Domenica: chiuso</div></div></div>
+          <div class="citem"><div class="cic">📞</div><div><div class="clbl">Telefono</div><div class="cval"><a href="tel:+39055XXXXXXX">+39 055 XXX XXXX</a></div></div></div>
+          <div class="citem"><div class="cic">✉️</div><div><div class="clbl">Email</div><div class="cval"><a href="mailto:info@emporiodelmotociclo.com">info@emporiodelmotociclo.com</a></div></div></div>
+          <div class="citem"><div class="cic" style="background:#e7f5e7;">🔧</div><div><div class="clbl">Officina</div><div class="cval">Assistenza autorizzata VOGE, CF Moto, Kymco<br>Tagliandi e revisioni con ricambi originali</div></div></div>
+        </div>
+        <div style="margin-top:20px;">
+          <a href="https://www.google.com/maps/place/Emporio+del+Motociclo+Firenze" target="_blank" rel="noopener" class="btn btn-outline" style="width:100%;justify-content:center;">📍 Apri in Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </div></section>
+  <!-- map -->
+  <div class="showroom-map" style="height:320px;border-top:1px solid var(--border);" aria-label="Mappa showroom">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2879.8!2d11.2771074!3d43.7668205!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3Ae9108beb851e74d5!2sEmporio+del+Motociclo+Firenze!5e0!3m2!1sit!2sit!4v1" loading="lazy" allowfullscreen title="Mappa Emporio del Motociclo Firenze" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</div>
+
+</main><!-- /mainContent -->
+
+<!-- ═══════════════════════════════════
+     FOOTER
+═══════════════════════════════════ -->
+<footer id="siteFooter">
+  <div class="wrap">
+    <div class="ft-grid">
+      <div>
+       <div class="ft-logo">
+          <svg class="ft-logo-icon" viewBox="0 0 3000 1000" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <g fill="#F00"><path d="M715.469 155.84v36.425c0 14.998-2.946 24.462-8.838 28.39 -5.893 3.928-27.497 14.463-64.815 31.604 -37.317 17.141-73.117 37.317-107.399 60.529 13.213-19.284 25.265-33.568 36.157-42.853 10.891-9.284 25.622-20.89 44.191-34.817 -16.069-6.428-38.388-9.642-66.957-9.642 -44.281 0-92.043 8.749-143.288 26.247 -51.244 17.498-94.811 38.389-130.7 62.672 -35.889 24.283-53.834 44.638-53.834 61.065 0 8.57 5.446 15.623 16.338 21.158 10.891 5.535 28.39 9.821 52.494 12.856 24.105 3.035 54.191 5.089 90.258 6.16 36.068 1.071 80.527 1.607 133.379 1.607 38.567 0 63.386 1.428 74.456 4.285 11.071 2.857 16.606 9.464 16.606 19.82 0 13.212-6.517 28.3-19.552 45.263 -13.034 16.962-30.264 27.05-51.691 30.264 -33.21 5.357-59.636 9.91-79.277 13.659 -19.641 3.75-42.942 10.089-69.903 19.016 -26.962 8.928-56.869 21.784-89.723 38.568 -48.923 25.711-87.133 51.78-114.63 78.206 -27.497 26.425-41.246 49.816-41.246 70.171 0 17.498 10.577 30.019 29.461 40.977 84.1 48.801 304.301 57.012 436.461-56.585 7.648-6.857 24.119-15.161 13.862-1.726 -5.472 7.168-25.366 35.314-27.961 37.69 -9.695 8.874 34.675-28.045-5.262 26.426 -21.426 20.355-60.62 46.6-101.866 65.17 -41.245 18.569-86.24 33.389-134.985 44.459 -48.745 11.071-94.544 16.606-137.396 16.606 -49.638 0-90.705-11.874-123.201-35.621 -32.497-23.748-48.745-55.262-48.745-94.544 0-28.568 7.856-56.958 23.569-85.169 15.712-28.212 39.817-55.262 72.313-81.152 32.497-25.89 73.653-49.37 123.469-70.439 49.817-21.069 107.221-37.675 172.214-49.816 9.285-1.786 13.927-4.643 13.927-8.571 0-4.285-5.446-6.874-16.337-7.767 -10.892-.893-30.89-1.518-59.994-1.875s-54.726-1.607-76.867-3.749c-22.14-2.143-45.531-6.785-70.171-13.927 -25.354-7.857-44.906-21.605-58.654-41.246 -13.749-19.641-20.623-41.424-20.623-65.35 0-30.711 11.07-61.601 33.211-92.669 22.14-31.068 53.387-59.101 93.74-84.098 40.353-24.997 89.187-45.084 146.502-60.261C471.477 98.079 534.238 90.49 602.445 90.49c39.282 0 66.69 2.232 82.224 6.696 15.534 4.464 24.551 10.356 27.05 17.677 2.5 7.32 3.75 20.979 3.75 40.977Z"></path><path d="M751.258 433.349h59.773v19.056h-59.773c-4.71 0-8.676 1.611-11.899 4.834 -3.222 3.223-4.833 7.189-4.833 11.899v4.648c0 4.71 1.611 8.676 4.833 11.898 3.223 3.223 7.189 4.834 11.899 4.834h59.773v19.057h-59.773c-4.71 0-8.676 1.611-11.899 4.834 -3.222 3.222-4.833 7.188-4.833 11.898v4.555c0 4.71 1.611 8.676 4.833 11.899 3.223 3.223 7.189 4.834 11.899 4.834h145.388v19.056H751.258c-9.792 0-18.204-3.517-25.238-10.55 -7.034-7.034-10.551-15.447-10.551-25.239v-4.555c0-5.081 1.023-9.915 3.068-14.501s4.864-8.521 8.459-11.806c-3.595-3.347-6.414-7.282-8.459-11.806 -2.045-4.524-3.068-9.327-3.068-14.408v-4.648c0-9.792 3.517-18.205 10.551-25.239 7.034-7.033 15.446-10.55 25.238-10.55Zm114.525 0h4.648c5.082 0 9.885 1.038 14.409 3.114 4.524 2.076 8.459 4.911 11.806 8.505 3.346-3.594 7.297-6.429 11.852-8.505 4.555-2.076 9.373-3.114 14.455-3.114h4.555c9.792 0 18.204 3.517 25.238 10.55 7.034 7.034 10.551 15.447 10.551 25.239v97.513H944.24v-97.513c0-4.71-1.611-8.676-4.833-11.899 -3.223-3.223-7.189-4.834-11.899-4.834h-4.555c-4.71 0-8.676 1.611-11.899 4.834 -3.222 3.223-4.834 7.189-4.834 11.899v49.919h-19.056v-49.919c0-4.71-1.611-8.676-4.834-11.899 -3.223-3.223-7.189-4.834-11.899-4.834h-4.648c-4.71 0-8.676 1.611-11.898 4.834 -3.223 3.223-4.834 7.189-4.834 11.899v49.919h-18.964v-49.919c0-9.792 3.502-18.205 10.504-25.239 7.003-7.033 15.401-10.55 25.192-10.55Z"></path><path d="M978.356 433.349h53.823c6.446 0 12.596 1.255 18.453 3.764 5.856 2.51 10.922 5.903 15.199 10.179 4.276 4.276 7.669 9.343 10.179 15.199 2.509 5.857 3.764 12.007 3.764 18.452 0 6.446-1.255 12.596-3.764 18.453 -2.51 5.856-5.903 10.922-10.179 15.199 -4.277 4.276-9.343 7.669-15.199 10.179 -5.857 2.509-12.007 3.764-18.453 3.764h-34.766v38.113h-19.057v-57.076h53.823c7.995 0 14.75-2.774 20.265-8.32 5.516-5.547 8.274-12.317 8.274-20.312 0-7.994-2.758-14.749-8.274-20.265 -5.515-5.515-12.27-8.273-20.265-8.273h-53.823v-19.056Z"></path><path d="M1136.94 433.349h20.451c7.561 0 14.579 1.89 21.055 5.67 6.476 3.78 11.604 8.924 15.385 15.431 3.78 6.507 5.67 13.541 5.67 21.102v48.989c0 7.561-1.89 14.579-5.67 21.055 -3.781 6.476-8.909 11.605-15.385 15.385 -6.476 3.78-13.494 5.67-21.055 5.67h-20.451c-7.561 0-14.579-1.89-21.055-5.67 -6.476-3.78-11.605-8.909-15.385-15.385 -3.78-6.476-5.67-13.494-5.67-21.055v-48.989c0-7.561 1.89-14.595 5.67-21.102 3.78-6.507 8.909-11.651 15.385-15.431 6.476-3.78 13.494-5.67 21.055-5.67Zm0 19.056c-6.507 0-11.976 2.231-16.407 6.693 -4.431 4.462-6.647 9.947-6.647 16.454v48.989c0 6.507 2.216 11.976 6.647 16.407 4.431 4.431 9.9 6.647 16.407 6.647h20.451c6.507 0 11.992-2.216 16.454-6.647s6.693-9.9 6.693-16.407v-48.989c0-6.507-2.231-11.992-6.693-16.454s-9.947-6.693-16.454-6.693h-20.451Z"></path><path d="M1214.75 433.349h53.824c6.445 0 12.596 1.255 18.452 3.764 5.856 2.51 10.923 5.903 15.199 10.179 4.276 4.276 7.669 9.343 10.179 15.199 2.51 5.857 3.764 12.007 3.764 18.452 0 11.899-3.95 22.342-11.852 31.328 -7.901 8.986-17.677 14.284-29.328 15.896l40.344 38.484h-27.609l-39.786-38.113h-14.13v38.113h-19.057v-57.076h53.824c7.994 0 14.749-2.774 20.265-8.32 5.515-5.547 8.273-12.317 8.273-20.312 0-7.994-2.758-14.749-8.273-20.265 -5.516-5.515-12.271-8.273-20.265-8.273h-53.824v-19.056Z"></path><path d="M1331.23 433.349h19.057v133.303h-19.057Z"></path><path d="M1407.55 433.349H1428c7.561 0 14.579 1.89 21.055 5.67 6.476 3.78 11.604 8.924 15.385 15.431 3.78 6.507 5.67 13.541 5.67 21.102v48.989c0 7.561-1.89 14.579-5.67 21.055 -3.781 6.476-8.909 11.605-15.385 15.385 -6.476 3.78-13.494 5.67-21.055 5.67h-20.451c-7.561 0-14.579-1.89-21.055-5.67 -6.476-3.78-11.605-8.909-15.385-15.385 -3.78-6.476-5.67-13.494-5.67-21.055v-48.989c0-7.561 1.89-14.595 5.67-21.102 3.78-6.507 8.909-11.651 15.385-15.431 6.476-3.78 13.494-5.67 21.055-5.67Zm0 19.056c-6.507 0-11.976 2.231-16.407 6.693 -4.431 4.462-6.647 9.947-6.647 16.454v48.989c0 6.507 2.216 11.976 6.647 16.407 4.431 4.431 9.9 6.647 16.407 6.647H1428c6.507 0 11.992-2.216 16.454-6.647s6.693-9.9 6.693-16.407v-48.989c0-6.507-2.231-11.992-6.693-16.454s-9.947-6.693-16.454-6.693h-20.451Z"></path><path d="M1580.54 433.349h36.719c7.932 0 15.509 1.549 22.728 4.648 7.22 3.098 13.433 7.25 18.639 12.456 5.205 5.206 9.357 11.418 12.456 18.638 3.099 7.22 4.648 14.796 4.648 22.729v16.36c0 7.933-1.549 15.509-4.648 22.729 -3.099 7.22-7.251 13.432-12.456 18.638 -5.206 5.206-11.419 9.358-18.639 12.456 -7.219 3.099-14.796 4.648-22.728 4.648h-36.719V500h19.057v47.595h17.662c11.031 0 20.358-3.811 27.98-11.434 7.623-7.623 11.434-16.95 11.434-27.981v-16.36c0-11.031-3.811-20.358-11.434-27.981 -7.622-7.623-16.949-11.434-27.98-11.434h-36.719v-19.056Z"></path><path d="M1726.67 433.349h59.773v19.056h-59.773c-4.71 0-8.676 1.611-11.898 4.834 -3.223 3.223-4.834 7.189-4.834 11.899v4.648c0 4.71 1.611 8.676 4.834 11.898 3.222 3.223 7.188 4.834 11.898 4.834h59.773v19.057h-59.773c-4.71 0-8.676 1.611-11.898 4.834 -3.223 3.222-4.834 7.188-4.834 11.898v4.555c0 4.71 1.611 8.676 4.834 11.899 3.222 3.223 7.188 4.834 11.898 4.834h59.773v19.056h-59.773c-9.791 0-18.204-3.517-25.238-10.55 -7.034-7.034-10.551-15.447-10.551-25.239v-4.555c0-5.081 1.023-9.915 3.068-14.501s4.865-8.521 8.459-11.806c-3.594-3.347-6.414-7.282-8.459-11.806 -2.045-4.524-3.068-9.327-3.068-14.408v-4.648c0-9.792 3.517-18.205 10.551-25.239 7.034-7.033 15.447-10.55 25.238-10.55Z"></path><path d="M1801.41 433.349h19.057v114.246h76.133v19.056h-95.19V433.349Z"></path><path d="M2042.73 433.349h4.555c5.082 0 9.9 1.038 14.455 3.114 4.555 2.076 8.506 4.911 11.852 8.505 3.347-3.594 7.282-6.429 11.806-8.505 4.524-2.076 9.327-3.114 14.409-3.114h4.648c9.791 0 18.204 3.517 25.238 10.55 7.034 7.034 10.551 15.447 10.551 25.239v97.513h-19.057v-97.513c0-4.71-1.611-8.676-4.834-11.899 -3.222-3.223-7.188-4.834-11.898-4.834h-4.648c-4.71 0-8.676 1.611-11.899 4.834 -3.222 3.223-4.834 7.189-4.834 11.899v4
+        <p class="ft-desc">Concessionaria ufficiale VOGE, CF Moto e Kymco a Firenze. Nuovo, usato, shop accessori e assistenza autorizzata.</p>
+        <div class="ft-socials">
+          <a href="https://www.facebook.com/MotoMorinifirenze" class="ft-soc" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+          <a href="https://www.instagram.com/emporio_del_motociclo/" class="ft-soc" target="_blank" rel="noopener" aria-label="Instagram">ig</a>
+        </div>
+      </div>
+      <div>
+        <div class="ft-col-h">Moto Nuovo</div>
+        <ul class="ft-links">
+          <li><a href="#" onclick="showPage('voge');return false;">VOGE</a></li>
+          <li><a href="#" onclick="showPage('cfmoto');return false;">CF Moto</a></li>
+          <li><a href="#" onclick="showPage('kymco');return false;">Kymco</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ft-col-h">Servizi</div>
+        <ul class="ft-links">
+          <li><a href="#" onclick="showPage('usato');return false;">Usato garantito</a></li>
+          <li><a href="#" onclick="showPage('contatti');return false;">Test ride</a></li>
+          <li><a href="#" onclick="showPage('shop');return false;">Shop accessori</a></li>
+          <li><a href="#" onclick="showPage('contatti');return false;">Assistenza</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="ft-col-h">Azienda</div>
+        <ul class="ft-links">
+          <li><a href="#" onclick="showPage('azienda');return false;">Chi siamo</a></li>
+          <li><a href="#" onclick="showPage('contatti');return false;">Contatti</a></li>
+          <li><a href="https://www.emporiodelmotociclo.com/informativa-sulla-privacy.html" target="_blank" rel="noopener">Privacy Policy</a></li>
+          <li><a href="https://www.emporiodelmotociclo.com/informativa-sulla-privacy.html" target="_blank" rel="noopener">Condizioni vendita</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bottom">
+      <span class="ft-copy">© 2025 <b>Emporio del Motociclo</b> — P.IVA 00790050488</span>
+      <div class="ft-legal">
+        <a href="https://www.emporiodelmotociclo.com/informativa-sulla-privacy.html" target="_blank" rel="noopener">Privacy</a>
+        <a href="https://www.emporiodelmotociclo.com/informativa-sulla-privacy.html" target="_blank" rel="noopener">Cookie</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- COOKIE BAR -->
+<div class="cookie" id="ck" role="dialog" aria-label="Informativa cookie">
+  <p class="cookie-text">Usiamo cookie tecnici per il corretto funzionamento del sito. Vedi la nostra <a href="https://www.emporiodelmotociclo.com/informativa-sulla-privacy.html" target="_blank" rel="noopener">informativa privacy</a>.</p>
+  <div class="cookie-btns">
+    <button class="btn btn-outline" style="padding:8px 14px;font-size:11px;color:#888;border-color:#333;" onclick="document.getElementById('ck').classList.add('gone')" aria-label="Rifiuta">Rifiuta</button>
+    <button class="btn btn-red" style="padding:8px 14px;font-size:11px;" onclick="document.getElementById('ck').classList.add('gone')" aria-label="Accetta">OK</button>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════
+   PAGE NAVIGATION (SPA)
+══════════════════════════════════════ */
+function showPage(id) {
+  // hide all
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  // show target
+  const page = document.getElementById('page-' + id);
+  if (page) {
+    page.classList.add('active');
+    // scroll to top
+    window.scrollTo({top: 0, behavior: 'smooth'});
+    // update nav active state
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    const navEl = document.getElementById('nav-' + id);
+    if (navEl) navEl.classList.add('active');
+    // re-trigger scroll reveals for new page
+    setTimeout(triggerReveal, 100);
+    // restart hero if going home
+    if (id === 'home') {
+      setTimeout(initHero, 200);
+    }
+  }
+}
+
+/* ══════════════════════════════════════
+   MOBILE MENU
+══════════════════════════════════════ */
+const burger = document.getElementById('burgerBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+const mobileClose = document.getElementById('mobileClose');
+
+burger.addEventListener('click', () => {
+  mobileMenu.classList.add('open');
+  burger.setAttribute('aria-expanded', 'true');
+  document.body.style.overflow = 'hidden';
+});
+
+function closeMobile() {
+  mobileMenu.classList.remove('open');
+  burger.setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+}
+
+mobileClose.addEventListener('click', closeMobile);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMobile(); });
+
+/* ══════════════════════════════════════
+   NAVBAR SHADOW
+══════════════════════════════════════ */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 8);
+}, { passive: true });
+
+/* ══════════════════════════════════════
+   HERO SLIDER
+══════════════════════════════════════ */
+let heroTimer = null;
+let heroStart = null;
+let heroCurrent = 0;
+const HERO_DELAY = 5500;
+
+function initHero() {
+  const slides = document.querySelectorAll('.hslide');
+  const tabs = document.querySelectorAll('.htab');
+  const curEl = document.getElementById('hCur');
+  if (!slides.length) return;
+
+  function goTo(idx, resetTimer = true) {
+    slides[heroCurrent].classList.remove('on');
+    tabs[heroCurrent].classList.remove('on');
+    tabs[heroCurrent].setAttribute('aria-selected', 'false');
+
+    heroCurrent = ((idx % slides.length) + slides.length) % slides.length;
+
+    slides[heroCurrent].classList.add('on');
+    tabs[heroCurrent].classList.add('on');
+    tabs[heroCurrent].setAttribute('aria-selected', 'true');
+
+    if (curEl) curEl.textContent = String(heroCurrent + 1).padStart(2, '0');
+
+    // reset progress bars
+    tabs.forEach(t => t.style.setProperty('--p', '0%'));
+    heroStart = performance.now();
+
+    if (heroTimer) cancelAnimationFrame(heroTimer);
+    if (resetTimer) tickHero();
+  }
+
+  function tickHero(ts) {
+    if (!ts) ts = performance.now();
+    if (!heroStart) heroStart = ts;
+    const p = Math.min((ts - heroStart) / HERO_DELAY * 100, 100);
+    tabs[heroCurrent].style.setProperty('--p', p + '%');
+    if (p < 100) {
+      heroTimer = requestAnimationFrame(tickHero);
+    } else {
+      goTo(heroCurrent + 1);
+    }
+  }
+
+  const prevBtn = document.getElementById('hPrev');
+  const nextBtn = document.getElementById('hNext');
+  if (prevBtn) prevBtn.onclick = () => goTo(heroCurrent - 1);
+  if (nextBtn) nextBtn.onclick = () => goTo(heroCurrent + 1);
+
+  tabs.forEach(t => {
+    t.onclick = () => goTo(+t.dataset.to);
+  });
+
+  const heroEl = document.getElementById('hero');
+  if (heroEl) {
+    heroEl.addEventListener('mouseenter', () => {
+      if (heroTimer) cancelAnimationFrame(heroTimer);
+    });
+    heroEl.addEventListener('mouseleave', () => {
+      heroStart = performance.now() - (parseFloat(tabs[heroCurrent].style.getPropertyValue('--p') || 0) / 100 * HERO_DELAY);
+      tickHero();
+    });
+    heroEl.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') goTo(heroCurrent - 1);
+      if (e.key === 'ArrowRight') goTo(heroCurrent + 1);
+    });
+  }
+
+  goTo(0);
+}
+
+/* ══════════════════════════════════════
+   SCROLL REVEAL
+══════════════════════════════════════ */
+function triggerReveal() {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const parent = entry.target.parentElement;
+      const siblings = parent ? [...parent.querySelectorAll('.sr:not(.in)')] : [];
+      const i = siblings.indexOf(entry.target);
+      const delay = Math.min(i * 65, 260);
+      setTimeout(() => entry.target.classList.add('in'), delay);
+      io.unobserve(entry.target);
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+
+  document.querySelectorAll('.sr:not(.in)').forEach(el => io.observe(el));
+}
+
+/* ══════════════════════════════════════
+   CONTACT FORM
+══════════════════════════════════════ */
+function handleForm(e) {
+  e.preventDefault();
+  document.getElementById('form-success').style.display = 'block';
+  e.target.style.opacity = '.4';
+  e.target.style.pointerEvents = 'none';
+}
+
+/* ══════════════════════════════════════
+   BRAND LOGO FALLBACK
+══════════════════════════════════════ */
+document.querySelectorAll('.bb-logo img, .brand-hero-logo img, .ft-logo-icon ~ * img').forEach(img => {
+  img.onerror = () => {
+    img.style.display = 'none';
+    const s = document.createElement('span');
+    s.style.cssText = 'font-family:"Barlow Condensed",sans-serif;font-weight:900;font-size:16px;letter-spacing:.06em;color:#aaa;text-transform:uppercase;';
+    s.textContent = img.alt;
+    img.parentElement.appendChild(s);
+  };
+});
+
+/* ══════════════════════════════════════
+   RESPONSIVE CONTACT FORM
+══════════════════════════════════════ */
+function checkContactLayout() {
+  const grid = document.querySelector('.contact-2col');
+  if (!grid) return;
+  if (window.innerWidth < 768) {
+    grid.style.gridTemplateColumns = '1fr';
+    grid.style.gap = '40px';
+  } else {
+    grid.style.gridTemplateColumns = '1fr 1fr';
+    grid.style.gap = '60px';
+  }
+}
+window.addEventListener('resize', checkContactLayout);
+checkContactLayout();
+
+/* ══════════════════════════════════════
+   INIT
+══════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', () => {
+  initHero();
+  triggerReveal();
+});
+
+// Also init immediately if DOM ready
+if (document.readyState !== 'loading') {
+  initHero();
+  triggerReveal();
+}
+</script>
+
+</body>
+</html>
